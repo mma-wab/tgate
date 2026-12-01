@@ -400,7 +400,6 @@ const ar = {
 
   'faq.eyebrow': 'الأسئلة الشائعة',
   'faq.title': 'أسئلة يطرحها المستخدمون قبل الاتصال',
-  'faq.subtitle': 'إجابات مختصرة ودقيقة، مع روابط للتفاصيل عند الحاجة.',
   'faq.note':
     'لم تجد سؤالك؟ راجع دليل الأمان أو افتح نقاشًا في مستودع المشروع.',
   'faq.noteCta': 'المستودع على GitHub',
@@ -494,10 +493,7 @@ const ar = {
   'footer.security': 'الأمان',
   'footer.faq': 'الأسئلة الشائعة',
   'footer.tagline': 'اكتشف، تحقق، واتصل — بشفافية.',
-  'footer.disclaimer':
-    'مشروع مجتمعي مستقل، غير تابع لتلغرام أو مرتبط به. لا نشغّل أي بروكسي، ولا نضمن سلوك المشغّلين أو استمرارية الخدمة.',
   'footer.rights': 'مفتوح المصدر برخصة MIT.',
-  'footer.built': 'صُنع لجمهور تلغرام، بالعربية والإنجليزية.',
   'footer.gitHub': 'GitHub',
 
   'legal.privacy.title': 'سياسة الخصوصية',
@@ -980,7 +976,6 @@ const en: Dictionary = {
 
   'faq.eyebrow': 'FAQ',
   'faq.title': 'Questions people ask before connecting',
-  'faq.subtitle': 'Concise, accurate answers, with links to the details when it matters.',
   'faq.note': 'Still have a question? Read the security guide or open a discussion in the repository.',
   'faq.noteCta': 'Project on GitHub',
 
@@ -1072,10 +1067,7 @@ const en: Dictionary = {
   'footer.security': 'Security',
   'footer.faq': 'FAQ',
   'footer.tagline': 'Discover, check, connect — transparently.',
-  'footer.disclaimer':
-    'An independent community project, not affiliated with or endorsed by Telegram. We do not operate any proxy and cannot guarantee operator behavior or uptime.',
   'footer.rights': 'Open source under the MIT license.',
-  'footer.built': 'Built for the Telegram community, in Arabic and English.',
   'footer.gitHub': 'GitHub',
 
   'legal.privacy.title': 'Privacy Policy',

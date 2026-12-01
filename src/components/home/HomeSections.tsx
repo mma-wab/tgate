@@ -3,7 +3,6 @@ import { faqItems } from '../../i18n/content';
 import { Accordion } from '../ui/Accordion';
 import { Container, Section, SectionHeading } from '../ui/LayoutPrimitives';
 import { SketchCircle, SketchRuleDashed } from '../ui/Doodles';
-import { ShieldIcon } from '../ui/SketchIcons';
 
 export function HowPreview() {
   const { t } = useI18n();
@@ -35,11 +34,6 @@ export function HowPreview() {
             </li>
           ))}
         </ol>
-
-        <div className="mt-7 flex items-start gap-2.5 text-[12px] leading-6 text-muted">
-          <ShieldIcon className="mt-0.5 size-4 shrink-0 text-brand" />
-          <span>{t('details.securityBody')}</span>
-        </div>
       </Container>
     </Section>
   );
@@ -56,12 +50,8 @@ export function FaqPreview() {
   return (
     <Section id="faq" className="scroll-mt-20 py-8 sm:py-10">
       <Container className="max-w-3xl">
-        <SectionHeading
-          eyebrow={t('home.faq.eyebrow')}
-          title={t('home.faq.title')}
-          description={t('faq.subtitle')}
-        />
-        <div className="mt-5">
+        <SectionHeading eyebrow={t('home.faq.eyebrow')} title={t('home.faq.title')} />
+        <div className="mt-4">
           <SketchRuleDashed />
         </div>
         <Accordion items={items} defaultOpenFirst />
