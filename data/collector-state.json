@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T23:24:09.236Z",
+  "updatedAt": "2026-12-12T14:44:58.037Z",
   "endpoints": [
     {
       "id": "proxy-1f2072ee",
@@ -14,21 +14,6 @@
       ],
       "country": null,
       "attempts": [
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 176
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 169
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 169
-        },
         {
           "at": "2026-12-10T10:22:59.608Z",
           "result": "success",
@@ -73,165 +58,26 @@
           "at": "2026-12-11T23:24:09.236Z",
           "result": "success",
           "latencyMs": 128
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 160
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 169
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 251
         }
       ],
       "consecutiveFailedRuns": 0,
       "firstSeenAt": "2026-11-28T23:38:50.223Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-3fb16d23",
-      "server": "api.esantion.info",
-      "port": 443,
-      "secret": "00000000000000000000000000000000",
-      "sources": [
-        "iwizard7",
-        "radikal",
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 263
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 250
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 242
-        },
-        {
-          "at": "2026-12-10T10:22:59.608Z",
-          "result": "success",
-          "latencyMs": 275
-        },
-        {
-          "at": "2026-12-10T10:22:59.608Z",
-          "result": "success",
-          "latencyMs": 277
-        },
-        {
-          "at": "2026-12-10T10:22:59.608Z",
-          "result": "success",
-          "latencyMs": 276
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 371
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 365
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 373
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 286
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 282
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 279
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-11-30T21:27:36.435Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-3264453a",
-      "server": "85.133.219.15",
-      "port": 8443,
-      "secret": "104462821249bd7ac519130220c25d09",
-      "sources": [
-        "iwizard7",
-        "radikal",
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 261
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 249
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 258
-        },
-        {
-          "at": "2026-12-10T10:22:59.608Z",
-          "result": "success",
-          "latencyMs": 286
-        },
-        {
-          "at": "2026-12-10T10:22:59.608Z",
-          "result": "success",
-          "latencyMs": 286
-        },
-        {
-          "at": "2026-12-10T10:22:59.608Z",
-          "result": "success",
-          "latencyMs": 298
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 310
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 322
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 320
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 200
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 199
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 206
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-05T21:53:05.676Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     },
     {
       "id": "proxy-0a99ae47",
@@ -245,21 +91,6 @@
       ],
       "country": null,
       "attempts": [
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 183
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 169
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 169
-        },
         {
           "at": "2026-12-10T10:22:59.608Z",
           "result": "success",
@@ -304,11 +135,26 @@
           "at": "2026-12-11T23:24:09.236Z",
           "result": "success",
           "latencyMs": 141
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 164
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 170
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 168
         }
       ],
       "consecutiveFailedRuns": 0,
       "firstSeenAt": "2026-12-06T03:14:01.821Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     },
     {
       "id": "proxy-932a85be",
@@ -322,21 +168,6 @@
       ],
       "country": null,
       "attempts": [
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 162
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 153
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 162
-        },
         {
           "at": "2026-12-10T10:22:59.608Z",
           "result": "success",
@@ -381,88 +212,26 @@
           "at": "2026-12-11T23:24:09.236Z",
           "result": "success",
           "latencyMs": 170
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 156
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 170
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 150
         }
       ],
       "consecutiveFailedRuns": 0,
       "firstSeenAt": "2026-12-06T03:14:01.821Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-ad2d2543",
-      "server": "85.133.219.23",
-      "port": 8443,
-      "secret": "104462821249bd7ac519130220c25d09",
-      "sources": [
-        "iwizard7",
-        "radikal",
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 245
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 245
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 248
-        },
-        {
-          "at": "2026-12-10T10:22:59.608Z",
-          "result": "success",
-          "latencyMs": 311
-        },
-        {
-          "at": "2026-12-10T10:22:59.608Z",
-          "result": "success",
-          "latencyMs": 285
-        },
-        {
-          "at": "2026-12-10T10:22:59.608Z",
-          "result": "success",
-          "latencyMs": 298
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 312
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 312
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 320
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 214
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 209
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 202
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-07T15:13:33.783Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     },
     {
       "id": "proxy-4e476056",
@@ -476,21 +245,6 @@
       ],
       "country": null,
       "attempts": [
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 213
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 203
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 211
-        },
         {
           "at": "2026-12-10T10:22:59.608Z",
           "result": "success",
@@ -535,11 +289,26 @@
           "at": "2026-12-11T23:24:09.236Z",
           "result": "success",
           "latencyMs": 179
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 178
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 177
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 208
         }
       ],
       "consecutiveFailedRuns": 0,
       "firstSeenAt": "2026-12-08T18:16:47.342Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     },
     {
       "id": "proxy-371c702f",
@@ -553,21 +322,6 @@
       ],
       "country": null,
       "attempts": [
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 245
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 243
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 237
-        },
         {
           "at": "2026-12-10T10:22:59.608Z",
           "result": "success",
@@ -612,11 +366,616 @@
           "at": "2026-12-11T23:24:09.236Z",
           "result": "success",
           "latencyMs": 198
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 208
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 221
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 230
         }
       ],
       "consecutiveFailedRuns": 0,
       "firstSeenAt": "2026-12-08T05:00:12.031Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-a2b7386a",
+      "server": "201.79.136.110",
+      "port": 443,
+      "secret": "eeeb8cd153b40903f81f32e663ecb082e87777772e636c6f7564666c6172652e636f6d",
+      "sources": [
+        "iwizard7",
+        "radikal",
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-11T05:50:32.625Z",
+          "result": "success",
+          "latencyMs": 362
+        },
+        {
+          "at": "2026-12-11T05:50:32.625Z",
+          "result": "success",
+          "latencyMs": 361
+        },
+        {
+          "at": "2026-12-11T05:50:32.625Z",
+          "result": "success",
+          "latencyMs": 349
+        },
+        {
+          "at": "2026-12-11T23:24:09.236Z",
+          "result": "success",
+          "latencyMs": 207
+        },
+        {
+          "at": "2026-12-11T23:24:09.236Z",
+          "result": "success",
+          "latencyMs": 187
+        },
+        {
+          "at": "2026-12-11T23:24:09.236Z",
+          "result": "success",
+          "latencyMs": 206
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 212
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 223
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 224
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-11T05:50:32.625Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-87311a5d",
+      "server": "165.245.163.52",
+      "port": 443,
+      "secret": "eebd7794daf123f06abdf6364d24138ec67777772e636c6f7564666c6172652e636f6d",
+      "sources": [
+        "iwizard7",
+        "radikal",
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-11T05:50:32.625Z",
+          "result": "success",
+          "latencyMs": 366
+        },
+        {
+          "at": "2026-12-11T05:50:32.625Z",
+          "result": "success",
+          "latencyMs": 363
+        },
+        {
+          "at": "2026-12-11T05:50:32.625Z",
+          "result": "success",
+          "latencyMs": 357
+        },
+        {
+          "at": "2026-12-11T23:24:09.236Z",
+          "result": "success",
+          "latencyMs": 189
+        },
+        {
+          "at": "2026-12-11T23:24:09.236Z",
+          "result": "success",
+          "latencyMs": 208
+        },
+        {
+          "at": "2026-12-11T23:24:09.236Z",
+          "result": "success",
+          "latencyMs": 197
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 218
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 229
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 224
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-11T05:50:32.625Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-73432b38",
+      "server": "165.245.171.178",
+      "port": 443,
+      "secret": "ee1c805a7c9bc646dba4cc4f5585e1e9307777772e636c6f7564666c6172652e636f6d",
+      "sources": [
+        "iwizard7",
+        "radikal",
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-11T23:24:09.236Z",
+          "result": "success",
+          "latencyMs": 178
+        },
+        {
+          "at": "2026-12-11T23:24:09.236Z",
+          "result": "success",
+          "latencyMs": 195
+        },
+        {
+          "at": "2026-12-11T23:24:09.236Z",
+          "result": "success",
+          "latencyMs": 177
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 217
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 220
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 198
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-11T23:24:09.236Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-55ef3321",
+      "server": "87.248.144.222",
+      "port": 8880,
+      "secret": "dd1603010200010001fc030386e24c3add",
+      "sources": [
+        "iwizard7",
+        "radikal",
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-11T23:24:09.236Z",
+          "result": "success",
+          "latencyMs": 217
+        },
+        {
+          "at": "2026-12-11T23:24:09.236Z",
+          "result": "success",
+          "latencyMs": 228
+        },
+        {
+          "at": "2026-12-11T23:24:09.236Z",
+          "result": "success",
+          "latencyMs": 237
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 246
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 259
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 265
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-11T23:24:09.236Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-59487649",
+      "server": "85.133.200.154",
+      "port": 2053,
+      "secret": "79e344818749bd7ac519130220c25d09",
+      "sources": [
+        "iwizard7",
+        "radikal",
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-11T23:24:09.236Z",
+          "result": "success",
+          "latencyMs": 221
+        },
+        {
+          "at": "2026-12-11T23:24:09.236Z",
+          "result": "success",
+          "latencyMs": 230
+        },
+        {
+          "at": "2026-12-11T23:24:09.236Z",
+          "result": "success",
+          "latencyMs": 225
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 277
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 260
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 306
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-11T23:24:09.236Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-76f383c1",
+      "server": "87.248.144.188",
+      "port": 2096,
+      "secret": "79e344818749bd7ac519130220c25d09",
+      "sources": [
+        "iwizard7",
+        "radikal",
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-11T23:24:09.236Z",
+          "result": "success",
+          "latencyMs": 224
+        },
+        {
+          "at": "2026-12-11T23:24:09.236Z",
+          "result": "success",
+          "latencyMs": 228
+        },
+        {
+          "at": "2026-12-11T23:24:09.236Z",
+          "result": "success",
+          "latencyMs": 242
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 262
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 260
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 273
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-11T23:24:09.236Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-26ed4af8",
+      "server": "87.248.144.218",
+      "port": 8880,
+      "secret": "dd1603010200010001fc030386e24c3add",
+      "sources": [
+        "iwizard7",
+        "radikal",
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-11T23:24:09.236Z",
+          "result": "success",
+          "latencyMs": 226
+        },
+        {
+          "at": "2026-12-11T23:24:09.236Z",
+          "result": "success",
+          "latencyMs": 228
+        },
+        {
+          "at": "2026-12-11T23:24:09.236Z",
+          "result": "success",
+          "latencyMs": 234
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 285
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 260
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 261
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-11T23:24:09.236Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-3fb16d23",
+      "server": "api.esantion.info",
+      "port": 443,
+      "secret": "00000000000000000000000000000000",
+      "sources": [
+        "iwizard7",
+        "radikal",
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-10T10:22:59.608Z",
+          "result": "success",
+          "latencyMs": 275
+        },
+        {
+          "at": "2026-12-10T10:22:59.608Z",
+          "result": "success",
+          "latencyMs": 277
+        },
+        {
+          "at": "2026-12-10T10:22:59.608Z",
+          "result": "success",
+          "latencyMs": 276
+        },
+        {
+          "at": "2026-12-11T05:50:32.625Z",
+          "result": "success",
+          "latencyMs": 371
+        },
+        {
+          "at": "2026-12-11T05:50:32.625Z",
+          "result": "success",
+          "latencyMs": 365
+        },
+        {
+          "at": "2026-12-11T05:50:32.625Z",
+          "result": "success",
+          "latencyMs": 373
+        },
+        {
+          "at": "2026-12-11T23:24:09.236Z",
+          "result": "success",
+          "latencyMs": 286
+        },
+        {
+          "at": "2026-12-11T23:24:09.236Z",
+          "result": "success",
+          "latencyMs": 282
+        },
+        {
+          "at": "2026-12-11T23:24:09.236Z",
+          "result": "success",
+          "latencyMs": 279
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 266
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 307
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 256
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-11-30T21:27:36.435Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-3264453a",
+      "server": "85.133.219.15",
+      "port": 8443,
+      "secret": "104462821249bd7ac519130220c25d09",
+      "sources": [
+        "iwizard7",
+        "radikal",
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-10T10:22:59.608Z",
+          "result": "success",
+          "latencyMs": 286
+        },
+        {
+          "at": "2026-12-10T10:22:59.608Z",
+          "result": "success",
+          "latencyMs": 286
+        },
+        {
+          "at": "2026-12-10T10:22:59.608Z",
+          "result": "success",
+          "latencyMs": 298
+        },
+        {
+          "at": "2026-12-11T05:50:32.625Z",
+          "result": "success",
+          "latencyMs": 310
+        },
+        {
+          "at": "2026-12-11T05:50:32.625Z",
+          "result": "success",
+          "latencyMs": 322
+        },
+        {
+          "at": "2026-12-11T05:50:32.625Z",
+          "result": "success",
+          "latencyMs": 320
+        },
+        {
+          "at": "2026-12-11T23:24:09.236Z",
+          "result": "success",
+          "latencyMs": 200
+        },
+        {
+          "at": "2026-12-11T23:24:09.236Z",
+          "result": "success",
+          "latencyMs": 199
+        },
+        {
+          "at": "2026-12-11T23:24:09.236Z",
+          "result": "success",
+          "latencyMs": 206
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 238
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 219
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 223
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-05T21:53:05.676Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-ad2d2543",
+      "server": "85.133.219.23",
+      "port": 8443,
+      "secret": "104462821249bd7ac519130220c25d09",
+      "sources": [
+        "iwizard7",
+        "radikal",
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-10T10:22:59.608Z",
+          "result": "success",
+          "latencyMs": 311
+        },
+        {
+          "at": "2026-12-10T10:22:59.608Z",
+          "result": "success",
+          "latencyMs": 285
+        },
+        {
+          "at": "2026-12-10T10:22:59.608Z",
+          "result": "success",
+          "latencyMs": 298
+        },
+        {
+          "at": "2026-12-11T05:50:32.625Z",
+          "result": "success",
+          "latencyMs": 312
+        },
+        {
+          "at": "2026-12-11T05:50:32.625Z",
+          "result": "success",
+          "latencyMs": 312
+        },
+        {
+          "at": "2026-12-11T05:50:32.625Z",
+          "result": "success",
+          "latencyMs": 320
+        },
+        {
+          "at": "2026-12-11T23:24:09.236Z",
+          "result": "success",
+          "latencyMs": 214
+        },
+        {
+          "at": "2026-12-11T23:24:09.236Z",
+          "result": "success",
+          "latencyMs": 209
+        },
+        {
+          "at": "2026-12-11T23:24:09.236Z",
+          "result": "success",
+          "latencyMs": 202
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 222
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 339
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 228
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-07T15:13:33.783Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     },
     {
       "id": "proxy-e6370dab",
@@ -630,21 +989,6 @@
       ],
       "country": null,
       "attempts": [
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 245
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 256
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 263
-        },
         {
           "at": "2026-12-10T10:22:59.608Z",
           "result": "success",
@@ -689,11 +1033,26 @@
           "at": "2026-12-11T23:24:09.236Z",
           "result": "success",
           "latencyMs": 213
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 243
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 226
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 224
         }
       ],
       "consecutiveFailedRuns": 0,
       "firstSeenAt": "2026-12-09T04:46:04.499Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     },
     {
       "id": "proxy-09878d4e",
@@ -707,21 +1066,6 @@
       ],
       "country": null,
       "attempts": [
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 256
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 250
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 254
-        },
         {
           "at": "2026-12-10T10:22:59.608Z",
           "result": "success",
@@ -766,11 +1110,26 @@
           "at": "2026-12-11T23:24:09.236Z",
           "result": "success",
           "latencyMs": 209
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 224
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 237
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 1760
         }
       ],
       "consecutiveFailedRuns": 0,
       "firstSeenAt": "2026-12-07T15:13:33.783Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     },
     {
       "id": "proxy-c19581b3",
@@ -784,21 +1143,6 @@
       ],
       "country": null,
       "attempts": [
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 243
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 252
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 258
-        },
         {
           "at": "2026-12-10T10:22:59.608Z",
           "result": "success",
@@ -843,135 +1187,26 @@
           "at": "2026-12-11T23:24:09.236Z",
           "result": "success",
           "latencyMs": 199
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 223
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 221
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 246
         }
       ],
       "consecutiveFailedRuns": 0,
       "firstSeenAt": "2026-12-08T18:16:47.342Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-a2b7386a",
-      "server": "201.79.136.110",
-      "port": 443,
-      "secret": "eeeb8cd153b40903f81f32e663ecb082e87777772e636c6f7564666c6172652e636f6d",
-      "sources": [
-        "iwizard7",
-        "radikal",
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 362
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 361
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 349
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 207
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 187
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 206
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T05:50:32.625Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-49f78ac1",
-      "server": "37.49.229.43",
-      "port": 8443,
-      "secret": "dd71889eb517157210d61df330a5f11d95",
-      "sources": [
-        "iwizard7",
-        "radikal",
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 257
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 237
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 255
-        },
-        {
-          "at": "2026-12-10T10:22:59.608Z",
-          "result": "success",
-          "latencyMs": 277
-        },
-        {
-          "at": "2026-12-10T10:22:59.608Z",
-          "result": "success",
-          "latencyMs": 276
-        },
-        {
-          "at": "2026-12-10T10:22:59.608Z",
-          "result": "success",
-          "latencyMs": 282
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 312
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 306
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 304
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 2139
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "timeout",
-          "latencyMs": null
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 3648
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-07T15:13:33.783Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     },
     {
       "id": "proxy-e805e3a0",
@@ -983,21 +1218,6 @@
       ],
       "country": null,
       "attempts": [
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 2908
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 390
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 419
-        },
         {
           "at": "2026-12-10T10:22:59.608Z",
           "result": "success",
@@ -1042,11 +1262,26 @@
           "at": "2026-12-11T23:24:09.236Z",
           "result": "success",
           "latencyMs": 321
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 343
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 360
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 370
         }
       ],
       "consecutiveFailedRuns": 0,
       "firstSeenAt": "2026-12-06T21:51:05.230Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     },
     {
       "id": "proxy-ff6e491e",
@@ -1058,21 +1293,6 @@
       ],
       "country": null,
       "attempts": [
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 389
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 401
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 408
-        },
         {
           "at": "2026-12-10T10:22:59.608Z",
           "result": "success",
@@ -1117,11 +1337,26 @@
           "at": "2026-12-11T23:24:09.236Z",
           "result": "success",
           "latencyMs": 332
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 377
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 369
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 368
         }
       ],
       "consecutiveFailedRuns": 0,
       "firstSeenAt": "2026-12-08T05:00:12.031Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     },
     {
       "id": "proxy-d1cc0fb8",
@@ -1133,21 +1368,6 @@
       ],
       "country": null,
       "attempts": [
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 239
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 238
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 238
-        },
         {
           "at": "2026-12-10T10:22:59.608Z",
           "result": "success",
@@ -1192,86 +1412,26 @@
           "at": "2026-12-11T23:24:09.236Z",
           "result": "success",
           "latencyMs": 203
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 220
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 208
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 226
         }
       ],
       "consecutiveFailedRuns": 0,
       "firstSeenAt": "2026-12-08T18:16:47.342Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-126e277f",
-      "server": "185.84.156.137",
-      "port": 444,
-      "secret": "dd41b712fe12019c64e281bcb6aeccded7",
-      "sources": [
-        "radikal"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 263
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 253
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 258
-        },
-        {
-          "at": "2026-12-10T10:22:59.608Z",
-          "result": "success",
-          "latencyMs": 324
-        },
-        {
-          "at": "2026-12-10T10:22:59.608Z",
-          "result": "success",
-          "latencyMs": 371
-        },
-        {
-          "at": "2026-12-10T10:22:59.608Z",
-          "result": "success",
-          "latencyMs": 322
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 360
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 359
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 349
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 206
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 203
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 233
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-09T04:46:04.499Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     },
     {
       "id": "proxy-ede1c56e",
@@ -1285,21 +1445,6 @@
       ],
       "country": null,
       "attempts": [
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 346
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 355
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 341
-        },
         {
           "at": "2026-12-10T10:22:59.608Z",
           "result": "success",
@@ -1344,208 +1489,26 @@
           "at": "2026-12-11T23:24:09.236Z",
           "result": "success",
           "latencyMs": 279
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 326
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 326
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 306
         }
       ],
       "consecutiveFailedRuns": 0,
       "firstSeenAt": "2026-12-09T20:51:28.167Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-e1998f9e",
-      "server": "185.84.156.136",
-      "port": 444,
-      "secret": "dd41b712fe12019c64e281bcb6aeccded7",
-      "sources": [
-        "radikal"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 252
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 266
-        },
-        {
-          "at": "2026-12-09T20:51:28.167Z",
-          "result": "success",
-          "latencyMs": 243
-        },
-        {
-          "at": "2026-12-10T10:22:59.608Z",
-          "result": "success",
-          "latencyMs": 318
-        },
-        {
-          "at": "2026-12-10T10:22:59.608Z",
-          "result": "success",
-          "latencyMs": 321
-        },
-        {
-          "at": "2026-12-10T10:22:59.608Z",
-          "result": "success",
-          "latencyMs": 322
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 350
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 360
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 352
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 212
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 229
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 214
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-09T20:51:28.167Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-f95ce23f",
-      "server": "87.248.144.213",
-      "port": 8880,
-      "secret": "dd79e344818749bd7ac519130220c25d09",
-      "sources": [
-        "iwizard7",
-        "radikal",
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-10T10:22:59.608Z",
-          "result": "success",
-          "latencyMs": 321
-        },
-        {
-          "at": "2026-12-10T10:22:59.608Z",
-          "result": "success",
-          "latencyMs": 307
-        },
-        {
-          "at": "2026-12-10T10:22:59.608Z",
-          "result": "success",
-          "latencyMs": 303
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 322
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 319
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 337
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 232
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 217
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 234
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-10T10:22:59.608Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-bc70a9d6",
-      "server": "51.158.187.113",
-      "port": 38443,
-      "secret": "ddca11911c0de0faffec7edbada55cab1e",
-      "sources": [
-        "radikal"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-10T10:22:59.608Z",
-          "result": "success",
-          "latencyMs": 293
-        },
-        {
-          "at": "2026-12-10T10:22:59.608Z",
-          "result": "success",
-          "latencyMs": 316
-        },
-        {
-          "at": "2026-12-10T10:22:59.608Z",
-          "result": "success",
-          "latencyMs": 299
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 305
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 299
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 318
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 208
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 197
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 197
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-10T10:22:59.608Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     },
     {
       "id": "proxy-e4cfabc3",
@@ -1601,11 +1564,26 @@
           "at": "2026-12-11T23:24:09.236Z",
           "result": "success",
           "latencyMs": 324
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 357
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 334
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 360
         }
       ],
       "consecutiveFailedRuns": 0,
       "firstSeenAt": "2026-12-10T10:22:59.608Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     },
     {
       "id": "proxy-8d8cb374",
@@ -1661,105 +1639,26 @@
           "at": "2026-12-11T23:24:09.236Z",
           "result": "success",
           "latencyMs": 221
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 262
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 248
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 246
         }
       ],
       "consecutiveFailedRuns": 0,
       "firstSeenAt": "2026-12-10T10:22:59.608Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-4ac6a710",
-      "server": "165.245.161.252",
-      "port": 443,
-      "secret": "ee8e2967cbb062e33bbcf5f9ff0af093bb7777772e636c6f7564666c6172652e636f6d",
-      "sources": [
-        "iwizard7",
-        "radikal",
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 356
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 360
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 363
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 183
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 203
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 187
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T05:50:32.625Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-87311a5d",
-      "server": "165.245.163.52",
-      "port": 443,
-      "secret": "eebd7794daf123f06abdf6364d24138ec67777772e636c6f7564666c6172652e636f6d",
-      "sources": [
-        "iwizard7",
-        "radikal",
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 366
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 363
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 357
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 189
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 208
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 197
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T05:50:32.625Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     },
     {
       "id": "proxy-3ac70e9c",
@@ -1800,11 +1699,26 @@
           "at": "2026-12-11T23:24:09.236Z",
           "result": "success",
           "latencyMs": 209
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 220
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 227
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 220
         }
       ],
       "consecutiveFailedRuns": 0,
       "firstSeenAt": "2026-12-11T05:50:32.625Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     },
     {
       "id": "proxy-da343b57",
@@ -1845,11 +1759,26 @@
           "at": "2026-12-11T23:24:09.236Z",
           "result": "success",
           "latencyMs": 1479
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 511
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 1498
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 3228
         }
       ],
       "consecutiveFailedRuns": 0,
       "firstSeenAt": "2026-12-11T05:50:32.625Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     },
     {
       "id": "proxy-7a694b1a",
@@ -1890,11 +1819,26 @@
           "at": "2026-12-11T23:24:09.236Z",
           "result": "success",
           "latencyMs": 234
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 241
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 243
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 246
         }
       ],
       "consecutiveFailedRuns": 0,
       "firstSeenAt": "2026-12-11T05:50:32.625Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     },
     {
       "id": "proxy-26485aaa",
@@ -1935,676 +1879,26 @@
           "at": "2026-12-11T23:24:09.236Z",
           "result": "success",
           "latencyMs": 233
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 304
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 293
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 252
         }
       ],
       "consecutiveFailedRuns": 0,
       "firstSeenAt": "2026-12-11T05:50:32.625Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-d40e9e38",
-      "server": "t1.lava-pro.ru",
-      "port": 443,
-      "secret": "eeee8a146043897a2cc8789f98227f3ae774312e6c6176612d70726f2e7275",
-      "sources": [
-        "radikal"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 539
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 529
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 528
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 328
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 340
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 344
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T05:50:32.625Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-76fdf90f",
-      "server": "151.247.25.59",
-      "port": 443,
-      "secret": "eea7e6325e523331b679a1ba64dc2e962a636c6f75642e6d61696c2e7275",
-      "sources": [
-        "radikal"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 452
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 438
-        },
-        {
-          "at": "2026-12-11T05:50:32.625Z",
-          "result": "success",
-          "latencyMs": 420
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 348
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 351
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 325
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T05:50:32.625Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-623206c4",
-      "server": "hajmohsen.ertasf.co.uk",
-      "port": 8443,
-      "secret": "dd104462821249bd7ac519130220c25d09",
-      "sources": [
-        "iwizard7",
-        "radikal",
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 126
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 127
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 128
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-73432b38",
-      "server": "165.245.171.178",
-      "port": 443,
-      "secret": "ee1c805a7c9bc646dba4cc4f5585e1e9307777772e636c6f7564666c6172652e636f6d",
-      "sources": [
-        "iwizard7",
-        "radikal",
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 178
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 195
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 177
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-a6d5e774",
-      "server": "85.133.199.12",
-      "port": 8443,
-      "secret": "104462821249bd7ac519130220c25d09",
-      "sources": [
-        "iwizard7",
-        "radikal",
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 209
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 207
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 216
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-15f08d5b",
-      "server": "85.133.196.12",
-      "port": 8443,
-      "secret": "104462821249bd7ac519130220c25d09",
-      "sources": [
-        "iwizard7",
-        "radikal",
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 207
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 192
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 191
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-c22bd2b5",
-      "server": "85.133.196.18",
-      "port": 8443,
-      "secret": "104462821249bd7ac519130220c25d09",
-      "sources": [
-        "iwizard7",
-        "radikal",
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 195
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 211
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 201
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-43ff2568",
-      "server": "85.133.196.40",
-      "port": 8443,
-      "secret": "104462821249bd7ac519130220c25d09",
-      "sources": [
-        "iwizard7",
-        "radikal",
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 206
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 196
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 211
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-2ad34abe",
-      "server": "62.60.184.11",
-      "port": 8880,
-      "secret": "104462821249bd7ac519130220c25d09",
-      "sources": [
-        "iwizard7",
-        "radikal",
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 247
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 223
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 220
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-55ef3321",
-      "server": "87.248.144.222",
-      "port": 8880,
-      "secret": "dd1603010200010001fc030386e24c3add",
-      "sources": [
-        "iwizard7",
-        "radikal",
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 217
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 228
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 237
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-8d757a80",
-      "server": "87.248.149.213",
-      "port": 8880,
-      "secret": "dd79e344818749bd7ac519130220c25d09",
-      "sources": [
-        "iwizard7",
-        "radikal",
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 237
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 222
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 239
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-59487649",
-      "server": "85.133.200.154",
-      "port": 2053,
-      "secret": "79e344818749bd7ac519130220c25d09",
-      "sources": [
-        "iwizard7",
-        "radikal",
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 221
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 230
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 225
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-76f383c1",
-      "server": "87.248.144.188",
-      "port": 2096,
-      "secret": "79e344818749bd7ac519130220c25d09",
-      "sources": [
-        "iwizard7",
-        "radikal",
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 224
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 228
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 242
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-26ed4af8",
-      "server": "87.248.144.218",
-      "port": 8880,
-      "secret": "dd1603010200010001fc030386e24c3add",
-      "sources": [
-        "iwizard7",
-        "radikal",
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 226
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 228
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 234
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-69f94dc1",
-      "server": "62.60.184.120",
-      "port": 2053,
-      "secret": "79e344818749bd7ac519130220c25d09",
-      "sources": [
-        "iwizard7",
-        "radikal",
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 224
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 228
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 229
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-0fb3c044",
-      "server": "87.248.144.80",
-      "port": 2096,
-      "secret": "79e344818749bd7ac519130220c25d09",
-      "sources": [
-        "iwizard7",
-        "radikal",
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 230
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 244
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 230
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-653e08bd",
-      "server": "62.60.184.14",
-      "port": 8880,
-      "secret": "104462821249bd7ac519130220c25d09",
-      "sources": [
-        "iwizard7",
-        "radikal",
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 240
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 237
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 241
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-d22cfca9",
-      "server": "85.133.219.25",
-      "port": 8443,
-      "secret": "104462821249bd7ac519130220c25d09",
-      "sources": [
-        "iwizard7",
-        "radikal",
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 209
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 212
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 207
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-30915e5b",
-      "server": "87.248.144.215",
-      "port": 8880,
-      "secret": "dd1603010200010001fc030386e24c3add",
-      "sources": [
-        "iwizard7",
-        "radikal",
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 233
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 226
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 251
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-4680226e",
-      "server": "gervulspa.1moviedl.buzz",
-      "port": 8443,
-      "secret": "eef7e1e9f09052535fba87c66d0ac53eff7777772e636c6f7564666c6172652e636f6d",
-      "sources": [
-        "radikal",
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 324
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 354
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 325
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     },
     {
       "id": "proxy-70962036",
@@ -2630,41 +1924,26 @@
           "at": "2026-12-11T23:24:09.236Z",
           "result": "success",
           "latencyMs": 309
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 335
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 348
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 338
         }
       ],
       "consecutiveFailedRuns": 0,
       "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-198b235b",
-      "server": "31.57.250.144",
-      "port": 2053,
-      "secret": "ee2814374ffaea8e31bc5a78ea4e775c91646c2e676f6f676c652e636f6d",
-      "sources": [
-        "radikal"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 295
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 296
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 291
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     },
     {
       "id": "proxy-af5cfc30",
@@ -2690,11 +1969,26 @@
           "at": "2026-12-11T23:24:09.236Z",
           "result": "success",
           "latencyMs": 308
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 341
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 330
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 338
         }
       ],
       "consecutiveFailedRuns": 0,
       "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     },
     {
       "id": "proxy-b6d489e1",
@@ -2720,11 +2014,26 @@
           "at": "2026-12-11T23:24:09.236Z",
           "result": "success",
           "latencyMs": 194
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 609
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 230
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 226
         }
       ],
       "consecutiveFailedRuns": 0,
       "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     },
     {
       "id": "proxy-37b3c1b1",
@@ -2750,11 +2059,26 @@
           "at": "2026-12-11T23:24:09.236Z",
           "result": "success",
           "latencyMs": 196
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 224
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 233
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 215
         }
       ],
       "consecutiveFailedRuns": 0,
       "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     },
     {
       "id": "proxy-f2815523",
@@ -2780,11 +2104,26 @@
           "at": "2026-12-11T23:24:09.236Z",
           "result": "success",
           "latencyMs": 223
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 224
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 224
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 216
         }
       ],
       "consecutiveFailedRuns": 0,
       "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     },
     {
       "id": "proxy-3560239e",
@@ -2810,71 +2149,26 @@
           "at": "2026-12-11T23:24:09.236Z",
           "result": "success",
           "latencyMs": 325
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-37d4454c",
-      "server": "85.133.219.35",
-      "port": 8443,
-      "secret": "104462821249bd7ac519130220c25d09",
-      "sources": [
-        "radikal"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 201
         },
         {
-          "at": "2026-12-11T23:24:09.236Z",
+          "at": "2026-12-12T14:44:58.037Z",
           "result": "success",
-          "latencyMs": 200
+          "latencyMs": 343
         },
         {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 199
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-d2a99d47",
-      "server": "mt.wexproxy.com",
-      "port": 8443,
-      "secret": "ee426fd6b96aaad73409bacd2b4653be47636c6f7564666c6172652e636f6d",
-      "sources": [
-        "radikal"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
+          "at": "2026-12-12T14:44:58.037Z",
           "result": "success",
           "latencyMs": 345
         },
         {
-          "at": "2026-12-11T23:24:09.236Z",
+          "at": "2026-12-12T14:44:58.037Z",
           "result": "success",
-          "latencyMs": 326
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 308
+          "latencyMs": 355
         }
       ],
       "consecutiveFailedRuns": 0,
       "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     },
     {
       "id": "proxy-8fd8fcb4",
@@ -2900,41 +2194,26 @@
           "at": "2026-12-11T23:24:09.236Z",
           "result": "success",
           "latencyMs": 208
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 247
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 287
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "timeout",
+          "latencyMs": null
         }
       ],
       "consecutiveFailedRuns": 0,
       "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-f2f989f2",
-      "server": "org.mediaad.co.uk",
-      "port": 8880,
-      "secret": "79e344818749bd7ac519130220c25d09",
-      "sources": [
-        "radikal"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 228
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 237
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 215
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     },
     {
       "id": "proxy-96309561",
@@ -2960,221 +2239,26 @@
           "at": "2026-12-11T23:24:09.236Z",
           "result": "success",
           "latencyMs": 203
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 214
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 228
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 213
         }
       ],
       "consecutiveFailedRuns": 0,
       "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-9f173d4a",
-      "server": "85.133.194.19",
-      "port": 443,
-      "secret": "1603010200010001fc030386e24c3add",
-      "sources": [
-        "radikal"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 201
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 206
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 202
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-04e18fb8",
-      "server": "92.246.87.243",
-      "port": 443,
-      "secret": "dd79e7010200010007f0030386e24c3add",
-      "sources": [
-        "radikal"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 219
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 220
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 224
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-b8d61ae0",
-      "server": "194.120.230.106",
-      "port": 443,
-      "secret": "dd79e7010200010007f0030386e24c3add",
-      "sources": [
-        "radikal"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 240
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 221
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 227
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-5c1a8e50",
-      "server": "de.video4k.top",
-      "port": 443,
-      "secret": "eeb331ec56c313f56fac5eec9a7f52cfe664652e766964656f346b2e746f70",
-      "sources": [
-        "radikal"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 347
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 345
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 339
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-96373367",
-      "server": "borujerd-tehran-esfahan.miandoabs.info",
-      "port": 8443,
-      "secret": "1603010200010001fc030386e24c3add",
-      "sources": [
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 276
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 285
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 283
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-886760a9",
-      "server": "roto.sincevidaokthen.co.uk",
-      "port": 443,
-      "secret": "fdd43249ee326ee78fc3d8e8fdb1f2e7",
-      "sources": [
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 273
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 276
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 286
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-49c13220",
-      "server": "cloudflare.com.net.rotinwest.com",
-      "port": 44300,
-      "secret": "10400103324995b07c030386e886e7f1",
-      "sources": [
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 289
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 278
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 285
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     },
     {
       "id": "proxy-1e9ebff5",
@@ -3200,101 +2284,26 @@
           "at": "2026-12-11T23:24:09.236Z",
           "result": "success",
           "latencyMs": 236
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 301
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 300
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 296
         }
       ],
       "consecutiveFailedRuns": 0,
       "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-9fa409d4",
-      "server": "web.net.rotinwest.com",
-      "port": 443,
-      "secret": "10400103324995b07c030386e886e7f1",
-      "sources": [
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 278
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 283
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 285
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-47731f5a",
-      "server": "palm.kelpmoor.xyz",
-      "port": 8443,
-      "secret": "eeabbf933a938f8daa01aa18c13178fef970616c6d2e6b656c706d6f6f722e78797a",
-      "sources": [
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 501
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 501
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 492
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-3c81998f",
-      "server": "drift.velvetwindow.cc",
-      "port": 8443,
-      "secret": "eec1ab0b1065a44903830154f02147de2564726966742e76656c76657477696e646f772e6363",
-      "sources": [
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 476
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 483
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 484
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     },
     {
       "id": "proxy-0c455073",
@@ -3320,101 +2329,26 @@
           "at": "2026-12-11T23:24:09.236Z",
           "result": "success",
           "latencyMs": 283
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 316
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 305
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 302
         }
       ],
       "consecutiveFailedRuns": 0,
       "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-c13ee8a5",
-      "server": "cloud.net.rotinwest.com",
-      "port": 44300,
-      "secret": "10400103324995b07c030386e886e7f1",
-      "sources": [
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 282
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 278
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 279
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-25ae5e28",
-      "server": "ratatata.matatata.ir",
-      "port": 8443,
-      "secret": "1603010200010001fc030386e24c3add",
-      "sources": [
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 282
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 276
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 284
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
-    },
-    {
-      "id": "proxy-35810f20",
-      "server": "opal.baysolar.click",
-      "port": 443,
-      "secret": "ee35b77f4185bde986b7b7eb06888207b66f70616c2e626179736f6c61722e636c69636b",
-      "sources": [
-        "solispirit"
-      ],
-      "country": null,
-      "attempts": [
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 490
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 509
-        },
-        {
-          "at": "2026-12-11T23:24:09.236Z",
-          "result": "success",
-          "latencyMs": 491
-        }
-      ],
-      "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     },
     {
       "id": "proxy-bfffe016",
@@ -3440,11 +2374,26 @@
           "at": "2026-12-11T23:24:09.236Z",
           "result": "success",
           "latencyMs": 509
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 1064
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 1127
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 987
         }
       ],
       "consecutiveFailedRuns": 0,
       "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     },
     {
       "id": "proxy-113e437c",
@@ -3470,71 +2419,1256 @@
           "at": "2026-12-11T23:24:09.236Z",
           "result": "success",
           "latencyMs": 238
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 249
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 269
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 259
         }
       ],
       "consecutiveFailedRuns": 0,
       "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     },
     {
-      "id": "proxy-9e13b0a9",
-      "server": "mossvalley.sorrelbay.xyz",
+      "id": "proxy-9d08e747",
+      "server": "198.44.56.46",
       "port": 443,
-      "secret": "ee48612802fdd28ac10a85c49d5ad6c8ac6f7a6f6e2e7275",
+      "secret": "ee623145300dc62f48ed2f253070371de07777772e636c6f7564666c6172652e636f6d",
+      "sources": [
+        "iwizard7",
+        "radikal",
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 283
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 276
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 283
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-6eff0886",
+      "server": "62.60.184.19",
+      "port": 8880,
+      "secret": "104462821249bd7ac519130220c25d09",
+      "sources": [
+        "iwizard7",
+        "radikal",
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 269
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 277
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 274
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-6f5cc25c",
+      "server": "85.133.219.26",
+      "port": 8443,
+      "secret": "104462821249bd7ac519130220c25d09",
+      "sources": [
+        "iwizard7",
+        "radikal",
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 213
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 217
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 235
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-a68f5699",
+      "server": "62.60.184.25",
+      "port": 8880,
+      "secret": "104462821249bd7ac519130220c25d09",
+      "sources": [
+        "iwizard7",
+        "radikal",
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 249
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 245
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 271
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-eab66448",
+      "server": "87.248.144.221",
+      "port": 8880,
+      "secret": "dd1603010200010001fc030386e24c3add",
+      "sources": [
+        "iwizard7",
+        "radikal",
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 274
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 263
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 267
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-e95d7f34",
+      "server": "85.133.200.240",
+      "port": 443,
+      "secret": "dd1603010200010001fc030386e24c3add",
+      "sources": [
+        "iwizard7",
+        "radikal",
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 1311
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 260
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 276
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-a6df8bb5",
+      "server": "172.239.117.48",
+      "port": 8443,
+      "secret": "dd104462821249bd7ac519130220c25d09",
+      "sources": [
+        "iwizard7",
+        "radikal",
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 234
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 219
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 216
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-a7b0c187",
+      "server": "85.133.219.34",
+      "port": 8443,
+      "secret": "104462821249bd7ac519130220c25d09",
+      "sources": [
+        "iwizard7",
+        "radikal",
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 223
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 226
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 229
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-88b1c51b",
+      "server": "87.248.144.220",
+      "port": 8880,
+      "secret": "dd104462821249bd7ac519130220c25d09",
+      "sources": [
+        "iwizard7",
+        "radikal",
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 258
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 1286
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 265
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-f533b938",
+      "server": "91.107.150.42",
+      "port": 8443,
+      "secret": "79e344818749bd7ac519130220c25d09",
+      "sources": [
+        "iwizard7",
+        "radikal",
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 286
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 264
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 271
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-4ff9985f",
+      "server": "87.248.144.219",
+      "port": 8880,
+      "secret": "dd1603010200010001fc030386e24c3add",
+      "sources": [
+        "iwizard7",
+        "radikal",
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 268
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 260
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 351
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-a7bd0475",
+      "server": "85.133.200.238",
+      "port": 443,
+      "secret": "dd104462821249bd7ac519130220c25d09",
+      "sources": [
+        "iwizard7",
+        "radikal",
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 272
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 278
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 1295
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-eb65c7bd",
+      "server": "85.133.200.121",
+      "port": 8880,
+      "secret": "104462821249bd7ac519130220c25d09",
+      "sources": [
+        "iwizard7",
+        "radikal",
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 262
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 273
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 260
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-f6f44a93",
+      "server": "85.133.200.149",
+      "port": 2053,
+      "secret": "79e344818749bd7ac519130220c25d09",
+      "sources": [
+        "iwizard7",
+        "radikal",
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 275
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 257
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 256
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-06ca3f8e",
+      "server": "62.60.184.24",
+      "port": 8880,
+      "secret": "104462821249bd7ac519130220c25d09",
+      "sources": [
+        "iwizard7",
+        "radikal",
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 273
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 274
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 263
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-cf24d43a",
+      "server": "91.221.191.138",
+      "port": 443,
+      "secret": "dd104462821249bd7ac519130220c25d09",
+      "sources": [
+        "radikal"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 224
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 222
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 219
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-03238185",
+      "server": "85.133.219.32",
+      "port": 8443,
+      "secret": "104462821249bd7ac519130220c25d09",
+      "sources": [
+        "radikal"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 218
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 223
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 259
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-a4229d1d",
+      "server": "51.158.201.116",
+      "port": 443,
+      "secret": "083fe0c452e2407d835537872f097c54",
+      "sources": [
+        "radikal"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 216
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 226
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 219
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-0e47bca5",
+      "server": "85.133.219.14",
+      "port": 8443,
+      "secret": "104462821249bd7ac519130220c25d09",
+      "sources": [
+        "radikal"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 227
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 247
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 228
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-030f2854",
+      "server": "mtproto.tgfast.top",
+      "port": 7319,
+      "secret": "dd446c657dcdbed6c5f59b29153c377029",
+      "sources": [
+        "radikal"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 214
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 223
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 213
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-d4f0ab88",
+      "server": "eyiran35.suser.ir",
+      "port": 2020,
+      "secret": "00000000000000000000000000000000",
+      "sources": [
+        "radikal"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 248
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 224
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 277
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-096e7458",
+      "server": "85.133.194.17",
+      "port": 443,
+      "secret": "1603010200010001fc030386e24c3add",
+      "sources": [
+        "radikal"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 217
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 219
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 223
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-57f17e4d",
+      "server": "94.249.148.25",
+      "port": 7443,
+      "secret": "79e344818749bd7ac519130220c25d09",
+      "sources": [
+        "radikal"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 247
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 240
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 248
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-1786d495",
+      "server": "89.19.217.206",
+      "port": 443,
+      "secret": "44f63df50ec68c8fa7d7ea1347ef6ea4",
+      "sources": [
+        "radikal"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 234
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 214
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 243
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-f6e2bfe7",
+      "server": "aseman.lunavane.co.uk",
+      "port": 8443,
+      "secret": "79e344818749bd7ac519130220c25d09",
+      "sources": [
+        "radikal"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 261
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 269
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 269
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-cf98498d",
+      "server": "beartunnel.co",
+      "port": 443,
+      "secret": "3a9f7c8b1e2d4f6a5c0b9d8e7f1a2c3d",
+      "sources": [
+        "radikal"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 215
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 210
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 219
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-ee52a40e",
+      "server": "anahita.ir.awedsj.info",
+      "port": 7443,
+      "secret": "79e344818749bd7ac519130220c25d09",
+      "sources": [
+        "radikal"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 254
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 248
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 254
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-10ec680b",
+      "server": "87.248.149.221",
+      "port": 8880,
+      "secret": "dd1603010200010001fc030386e24c3add",
+      "sources": [
+        "radikal"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 266
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 261
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 265
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-c4ece91c",
+      "server": "techpx1.vipfast7.shop",
+      "port": 8443,
+      "secret": "ddb985c1df961c8e7f07e7d1159aae4ce4",
+      "sources": [
+        "radikal"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 233
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 282
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 240
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-220963aa",
+      "server": "t01.b.qaz.it.com",
+      "port": 443,
+      "secret": "eebfe9045b7adc0d9a306e5c9f41978de16170692e74696d657765622e636c6f7564",
+      "sources": [
+        "radikal"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 364
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 385
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 383
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-fc6b4338",
+      "server": "reedviolet.heronglade.space",
+      "port": 443,
+      "secret": "ee5f530c249f9033b788dfb76b2cdb19f67265656476696f6c65742e6865726f6e676c6164652e7370616365",
       "sources": [
         "solispirit"
       ],
       "country": null,
       "attempts": [
         {
-          "at": "2026-12-11T23:24:09.236Z",
+          "at": "2026-12-12T14:44:58.037Z",
           "result": "success",
-          "latencyMs": 522
+          "latencyMs": 3415
         },
         {
-          "at": "2026-12-11T23:24:09.236Z",
+          "at": "2026-12-12T14:44:58.037Z",
           "result": "success",
-          "latencyMs": 512
+          "latencyMs": 889
         },
         {
-          "at": "2026-12-11T23:24:09.236Z",
+          "at": "2026-12-12T14:44:58.037Z",
           "result": "success",
-          "latencyMs": 535
+          "latencyMs": 835
         }
       ],
       "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     },
     {
-      "id": "proxy-e00e1dd7",
-      "server": "sailfrost.heronglade.space",
-      "port": 443,
-      "secret": "eedbace7941bf820ff0ea426e464021476786170692e6f7a6f6e2e7275",
+      "id": "proxy-cf2bc10e",
+      "server": "165.245.163.52",
+      "port": 8443,
+      "secret": "ee65bd1a5041a89725a89f5b640fb49d6f7777772e636c6f7564666c6172652e636f6d",
       "sources": [
         "solispirit"
       ],
       "country": null,
       "attempts": [
         {
-          "at": "2026-12-11T23:24:09.236Z",
+          "at": "2026-12-12T14:44:58.037Z",
           "result": "success",
-          "latencyMs": 502
+          "latencyMs": 490
         },
         {
-          "at": "2026-12-11T23:24:09.236Z",
+          "at": "2026-12-12T14:44:58.037Z",
           "result": "success",
-          "latencyMs": 520
+          "latencyMs": 725
         },
         {
-          "at": "2026-12-11T23:24:09.236Z",
+          "at": "2026-12-12T14:44:58.037Z",
           "result": "success",
-          "latencyMs": 492
+          "latencyMs": 480
         }
       ],
       "consecutiveFailedRuns": 0,
-      "firstSeenAt": "2026-12-11T23:24:09.236Z",
-      "lastAttemptAt": "2026-12-11T23:24:09.236Z"
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-ddbf8bf8",
+      "server": "google.com.net.rotinwest.com",
+      "port": 44300,
+      "secret": "10400103324995b07c030386e886e7f1",
+      "sources": [
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 297
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 297
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 316
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-7788ec20",
+      "server": "n2072c0.lumenpost.top",
+      "port": 443,
+      "secret": "ee64d43c980c08b82856137ac74cb331fb6d2e6c756d656e706f73742e746f70",
+      "sources": [
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 1089
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 988
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 1093
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-03cec21e",
+      "server": "driftorbit.silkgalaxy.click",
+      "port": 8443,
+      "secret": "ee5f530c249f9033b788dfb76b2cdb19f664726966746f726269742e73696c6b67616c6178792e636c69636b",
+      "sources": [
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 848
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 725
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 1035
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-85854a44",
+      "server": "onyx.paperteapot.com",
+      "port": 443,
+      "secret": "ee5f530c249f9033b788dfb76b2cdb19f66f6e79782e7061706572746561706f742e636f6d",
+      "sources": [
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 664
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 864
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 1054
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-bbbd331e",
+      "server": "ssd.medisyctl.info",
+      "port": 8443,
+      "secret": "1603010200010001fc030386e24c3add",
+      "sources": [
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 302
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 293
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 311
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-17638c84",
+      "server": "azure.kelpmoor.xyz",
+      "port": 443,
+      "secret": "eee2c5518fbe2912afd486461741874a54617a7572652e6b656c706d6f6f722e78797a",
+      "sources": [
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 1528
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 1718
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "unknown",
+          "latencyMs": null
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-b7df5a89",
+      "server": "figtulip.velvetwindow.cc",
+      "port": 8443,
+      "secret": "ee5f530c249f9033b788dfb76b2cdb19f666696774756c69702e76656c76657477696e646f772e6363",
+      "sources": [
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 1824
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 1478
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 806
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
+    },
+    {
+      "id": "proxy-8b4ac97e",
+      "server": "delta.sorrelbay.xyz",
+      "port": 443,
+      "secret": "ee639c86e8980a547e7797252e8649fb5562726f777365722e79616e6465782e7275",
+      "sources": [
+        "solispirit"
+      ],
+      "country": null,
+      "attempts": [
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 1035
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 614
+        },
+        {
+          "at": "2026-12-12T14:44:58.037Z",
+          "result": "success",
+          "latencyMs": 978
+        }
+      ],
+      "consecutiveFailedRuns": 0,
+      "firstSeenAt": "2026-12-12T14:44:58.037Z",
+      "lastAttemptAt": "2026-12-12T14:44:58.037Z"
     }
   ],
   "exclusions": []
