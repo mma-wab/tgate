@@ -93,13 +93,13 @@ export function TelegramSketch({ className }: { className?: string }) {
       <path
         d="M52 118C44 72 84 30 136 26c50-4 92 22 98 66 6 46-30 88-82 100-51 12-94-19-100-74Z"
         fill="currentColor"
-        fillOpacity="0.09"
+        fillOpacity="0.11"
       />
       {/* wobbly orbit */}
       <path
         d="M28 154C10 122 26 78 66 54c42-25 100-30 142-3 38 25 44 71 18 103-27 33-84 46-132 37-36-7-56-19-66-37Z"
         stroke="currentColor"
-        strokeOpacity="0.32"
+        strokeOpacity="0.38"
         strokeWidth="1.6"
         strokeDasharray="7 9"
         strokeLinecap="round"

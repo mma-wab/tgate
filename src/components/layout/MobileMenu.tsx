@@ -6,7 +6,6 @@ import { Logo } from '../ui/Logo';
 import { LanguageSwitcher, ThemeToggle } from './Controls';
 import { NAV_ENTRIES } from './navigation';
 import { ArrowUpRightIcon, CloseIcon } from '../ui/SketchIcons';
-import { SketchRuleDashed } from '../ui/Doodles';
 
 export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t } = useI18n();
@@ -70,47 +69,37 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
           id="mobile-navigation"
           ref={panelRef}
         >
-          <div className="flex h-16 shrink-0 items-center justify-between px-5">
+          <div className="flex h-16 shrink-0 items-center justify-between border-b border-line px-5">
             <Logo onClick={onClose} />
             <button
               ref={closeRef}
               type="button"
               onClick={onClose}
               aria-label={t('nav.closeMenu')}
-              className="sketch-sm inline-flex size-10 items-center justify-center text-ink-soft transition hover:border-brand/50 hover:text-ink"
+              className="inline-flex size-10 items-center justify-center rounded-xl text-ink-soft transition-colors hover:bg-surface-2 hover:text-ink"
             >
               <CloseIcon className="size-5" />
             </button>
           </div>
-          <SketchRuleDashed className="mx-5" />
 
           <div className="flex-1 overflow-y-auto px-5 py-6">
-            <nav aria-label={t('nav.mobile')} className="flex flex-col">
-              {NAV_ENTRIES.map((entry, index) => (
+            <nav aria-label={t('nav.mobile')} className="flex flex-col divide-y divide-line">
+              {NAV_ENTRIES.map((entry) => (
                 <a
                   key={entry.href}
                   href={entry.href}
                   onClick={onClose}
-                  className="group flex items-center justify-between gap-3 py-4 text-[17px] font-semibold text-ink transition hover:text-brand"
+                  className="group flex items-center justify-between gap-3 py-4 text-[17px] font-semibold text-ink transition-colors hover:text-brand"
                 >
-                  <span className="flex items-baseline gap-3">
-                    <span className="num text-[11px] font-semibold text-brand/70">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    {t(entry.key)}
-                  </span>
-                  <ArrowUpRightIcon className="size-4 text-muted transition group-hover:text-brand" />
+                  <span>{t(entry.key)}</span>
+                  <ArrowUpRightIcon className="size-4 text-muted transition-colors group-hover:text-brand" />
                 </a>
               ))}
             </nav>
 
-            <div className="my-4">
-              <SketchRuleDashed />
-            </div>
-
-            <div className="flex items-center gap-2">
-              <LanguageSwitcher className="flex-1" />
-              <ThemeToggle />
+            <div className="mt-6 flex items-center gap-2 border-t border-line pt-6">
+              <LanguageSwitcher className="flex-1 justify-center border border-line bg-surface" />
+              <ThemeToggle className="border border-line bg-surface" />
             </div>
           </div>
         </motion.div>

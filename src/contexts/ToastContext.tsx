@@ -83,7 +83,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.98 }}
                 transition={{ duration: reduceMotion ? 0 : 0.2, ease: 'easeOut' }}
-                className="sketch-sm pointer-events-auto flex max-w-md items-center gap-3 bg-surface px-4 py-3 text-sm text-ink"
+                className="pointer-events-auto flex max-w-md items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 text-[13.5px] text-ink shadow-lift"
               >
                 <Icon className={`size-5 shrink-0 ${tones[toast.kind]}`} aria-hidden="true" />
                 <p className="min-w-0 flex-1 leading-6">{toast.message}</p>

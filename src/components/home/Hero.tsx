@@ -10,17 +10,12 @@ import { Container } from '../ui/LayoutPrimitives';
 import { useCopy } from '../../hooks/useCopy';
 import { useNow } from '../../hooks/useNow';
 import { Skeleton } from '../ui/Feedback';
-import { SketchRuleDashed, SquiggleUnderline, TelegramSketch } from '../ui/Doodles';
-import {
-  CheckIcon,
-  ClockIcon,
-  CopyIcon,
-  TelegramPlaneIcon,
-} from '../ui/SketchIcons';
+import { SquiggleUnderline, TelegramSketch } from '../ui/Doodles';
+import { CheckIcon, CopyIcon, TelegramPlaneIcon } from '../ui/SketchIcons';
 
 /**
- * Hero: one clear sentence, live availability, and the single most prominent
- * action in the product — connecting the fastest verified proxy.
+ * Hero: calm hierarchy, unboxed live status, one unmistakable action,
+ * and a single tidy metadata row beneath it.
  */
 export function Hero({
   stats,
@@ -46,7 +41,6 @@ export function Hero({
     e.preventDefault();
     setHandoffFailed(false);
 
-    // Straight to the Telegram app; no intermediate page and no extra tab.
     const opened = await openTelegramLink(tgLink);
     if (!opened) setHandoffFailed(true);
   };
@@ -65,7 +59,7 @@ export function Hero({
     : {
         initial: { opacity: 0, y: 8 },
         animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] as const },
+        transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] as const },
       };
 
   const online = stats.online;
@@ -75,102 +69,107 @@ export function Hero({
     : null;
 
   return (
-    <section id="top" className="relative scroll-mt-20 overflow-hidden">
-      <Container className="grid gap-8 pt-8 pb-4 sm:pt-12 sm:pb-8 lg:grid-cols-[minmax(0,1fr)_290px] lg:items-center lg:gap-2">
+    <section id="top" className="relative scroll-mt-20">
+      <Container className="grid gap-10 pt-10 pb-12 sm:pt-14 sm:pb-16 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-center lg:gap-12">
         <motion.div {...motionProps} className="min-w-0">
-          {/* Live availability, always visible above the fold */}
-          <div className="sketch-pill inline-flex items-center gap-2 bg-surface px-3.5 py-1.5 text-[12px] font-semibold text-ink-soft">
-            <span className="relative flex size-2.5" aria-hidden="true">
-              <span className="absolute inset-0 animate-pulse-soft rounded-full bg-success/35" />
-              <span className="relative m-auto size-2 rounded-full bg-success" />
-            </span>
+          {/* Unboxed live status line */}
+          <p className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-medium text-muted">
+            {online > 0 ? (
+              <span className="size-2 shrink-0 rounded-full bg-success" aria-hidden="true" />
+            ) : null}
             {loading ? (
               <span>{t('common.loading')}</span>
             ) : online > 0 ? (
               <span>
-                <strong className="num font-bold text-ink">
+                <strong className="num font-semibold text-ink">
                   {formatNumber(online, lang)}
                 </strong>{' '}
                 {t('home.hero.panelOnline')}
                 {latency !== null ? (
                   <>
-                    <span className="text-muted"> · </span>
-                    <span className="num font-mono">{formatLatency(latency, lang)}</span>
+                    <span className="mx-1.5 text-line-strong" aria-hidden="true">·</span>
+                    <span className="num font-mono text-ink-soft">{formatLatency(latency, lang)}</span>
                   </>
                 ) : null}
               </span>
             ) : (
               <span>{t('home.hero.liveData')}</span>
             )}
-          </div>
+          </p>
 
-          <h1 className="mt-5 max-w-xl text-[2rem] leading-[1.12] font-extrabold tracking-tight text-ink sm:text-[2.9rem]">
+          <h1 className="mt-4 max-w-xl text-[2.1rem] leading-[1.15] font-extrabold tracking-tight text-ink sm:text-[2.95rem]">
             {t('home.hero.title')}
           </h1>
-          <div className="mt-1 flex">
+          <div className="mt-1.5 flex">
             <SquiggleUnderline className="h-2.5 w-32 text-brand sm:w-44" />
           </div>
 
-          <p className="mt-4 max-w-md text-[14px] leading-7 text-muted sm:text-[15px]">
+          <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-muted sm:text-[16px]">
             {t('home.hero.subtitle')}
           </p>
 
-          {/* The one obvious action */}
-          <div className="mt-7 max-w-md">
+          {/* Primary focal action + single aligned info row */}
+          <div className="mt-8 max-w-md">
             {topProxy ? (
               <>
                 <a
                   href={tgLink}
                   onClick={handleConnect}
                   aria-label={`${t('home.featured.connect')} — ${topProxy.server}`}
-                  className="sketch-pill group flex h-15 w-full items-center justify-center gap-3 border-brand-strong bg-brand px-6 text-white transition-colors duration-150 hover:bg-brand-strong active:translate-y-px sm:h-16"
+                  className="hero-sketch-cta group flex h-14 w-full items-center justify-center gap-2.5 bg-brand px-6 text-white transition-colors duration-150 hover:bg-brand-strong active:translate-y-px sm:h-15"
                 >
-                  <TelegramPlaneIcon className="size-6 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  <span className="text-[16.5px] font-bold sm:text-[17.5px]">
+                  <TelegramPlaneIcon className="size-5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  <span className="text-[16px] font-bold sm:text-[17px]">
                     {t('home.featured.connect')}
                   </span>
                 </a>
 
-                <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
-                  <span dir="ltr" className="ltr-data truncate text-[12px] text-muted">
-                    {topProxy.server}:{topProxy.port}
-                  </span>
-                  {topProxy.latencyMs !== null ? (
-                    <span dir="ltr" className="num font-mono text-[12px] text-muted">
-                      {Math.round(topProxy.latencyMs)} ms
+                <div className="mt-3.5 flex items-center justify-between gap-3">
+                  <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-[12.5px] text-muted">
+                    <span dir="ltr" className="ltr-data truncate text-ink-soft">
+                      {topProxy.server}:{topProxy.port}
                     </span>
-                  ) : null}
+                    {topProxy.latencyMs !== null ? (
+                      <>
+                        <span className="text-line-strong" aria-hidden="true">·</span>
+                        <span dir="ltr" className="num font-mono font-medium text-success">
+                          {Math.round(topProxy.latencyMs)} ms
+                        </span>
+                      </>
+                    ) : null}
+                  </div>
                   <button
                     type="button"
                     onClick={() => void handleCopy()}
-                    className="sketch-sm inline-flex h-9 items-center gap-1.5 bg-surface px-3 text-[12.5px] font-semibold text-ink-soft transition hover:border-brand/50 hover:text-brand"
+                    className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-medium text-ink-soft transition-colors hover:bg-surface-2 hover:text-ink"
                     title={t('home.featured.copyLink')}
                     aria-label={`${t('home.featured.copyLink')} — ${topProxy.server}`}
                   >
                     {copiedFastest ? (
-                      <CheckIcon className="size-4 text-success" />
+                      <CheckIcon className="size-3.5 text-success" />
                     ) : (
-                      <CopyIcon className="size-4" />
+                      <CopyIcon className="size-3.5" />
                     )}
-                    {copiedFastest ? t('common.copied') : t('home.featured.copyLink')}
+                    <span className="whitespace-nowrap">
+                      {copiedFastest ? t('common.copied') : t('home.featured.copyLink')}
+                    </span>
                   </button>
                 </div>
 
                 {lastChecked ? (
-                  <p className="mt-2 inline-flex items-center gap-1.5 text-[11.5px] text-muted">
-                    <ClockIcon className="size-3.5" />
+                  <p className="mt-1.5 text-[12px] text-muted">
                     {t('home.featured.lastVerified')}: {lastChecked}
                   </p>
                 ) : null}
 
                 {handoffFailed ? (
-                  <p className="mt-2 text-[11.5px] leading-5 text-muted">
+                  <p className="mt-2 text-[12.5px] leading-relaxed text-muted">
                     {t('home.handoff.failed')}{' '}
                     <a
                       href={link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-semibold text-brand underline decoration-dashed decoration-1 underline-offset-2 hover:text-brand-strong"
+                      className="font-semibold text-brand underline decoration-1 underline-offset-2 hover:text-brand-strong"
                     >
                       {t('home.handoff.fallback')}
                     </a>
@@ -178,9 +177,9 @@ export function Hero({
                 ) : null}
               </>
             ) : loading ? (
-              <Skeleton className="sketch-pill h-15 w-full sm:h-16" />
+              <Skeleton className="h-14 w-full rounded-2xl sm:h-15" />
             ) : (
-              <div className="sketch-dashed p-4">
+              <div className="rounded-2xl border border-line bg-surface p-5">
                 <p className="text-sm font-semibold text-ink">{t('home.hero.emptyTitle')}</p>
                 <a
                   href="#proxies"
@@ -193,14 +192,10 @@ export function Hero({
           </div>
         </motion.div>
 
-        {/* Hand-drawn scene: the only decorative element in the hero */}
-        <div className="relative mx-auto hidden w-full max-w-[280px] sm:block" aria-hidden="true">
+        {/* Single signature decorative illustration */}
+        <div className="relative mx-auto hidden w-full max-w-[270px] sm:block" aria-hidden="true">
           <TelegramSketch className="w-full" />
         </div>
-      </Container>
-
-      <Container>
-        <SketchRuleDashed />
       </Container>
     </section>
   );

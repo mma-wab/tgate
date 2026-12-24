@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import { cn } from '../../lib/cn';
-import { SketchRuleDashed } from './Doodles';
 
 export function Container({
   children,
@@ -30,7 +29,7 @@ export function Section({
     <section
       id={id}
       className={cn(
-        'py-9 sm:py-12',
+        'py-12 sm:py-16',
         tone === 'surface' && 'bg-surface',
         tone === 'soft' && 'bg-surface-2/40',
         className,
@@ -65,28 +64,15 @@ export function SectionHeading({
       )}
     >
       {eyebrow ? (
-        <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-ink">
-          <svg
-            viewBox="0 0 24 6"
-            className="h-1.5 w-6 text-brand/70"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M1 3.6c4-1.4 8 1.2 12-.2 4-1.4 8 1 10 .1"
-              stroke="currentColor"
-              strokeWidth="1.4"
-              strokeLinecap="round"
-            />
-          </svg>
-          {eyebrow}
-        </span>
+        <span className="text-xs font-semibold text-brand-ink">{eyebrow}</span>
       ) : null}
-      <div className="flex w-full flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div className={cn('max-w-xl space-y-2.5', align === 'center' && 'mx-auto')}>
-          <h2 className="text-[1.55rem] leading-tight sm:text-[1.9rem]">{title}</h2>
+      <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className={cn('max-w-xl space-y-2', align === 'center' && 'mx-auto')}>
+          <h2 className="text-[1.45rem] font-bold leading-snug text-ink sm:text-[1.75rem]">
+            {title}
+          </h2>
           {description ? (
-            <p className="text-[13.5px] leading-6 text-muted sm:text-sm">{description}</p>
+            <p className="text-[14px] leading-relaxed text-muted">{description}</p>
           ) : null}
         </div>
         {children ? <div className="shrink-0">{children}</div> : null}
@@ -113,10 +99,7 @@ export function PageHeader({
       <Container className="py-8 sm:py-10">
         <div className="max-w-3xl">
           {eyebrow ? (
-            <p className="mb-3 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-ink">
-              <span className="size-1.5 rounded-full bg-brand" aria-hidden="true" />
-              {eyebrow}
-            </p>
+            <p className="mb-3 text-xs font-semibold text-brand-ink">{eyebrow}</p>
           ) : null}
           <h1 className="text-3xl font-bold sm:text-4xl lg:text-[2.6rem]">{title}</h1>
           {description ? (
@@ -130,9 +113,5 @@ export function PageHeader({
 }
 
 export function Divider({ className }: { className?: string }) {
-  return (
-    <div className={cn('py-1', className)} role="presentation">
-      <SketchRuleDashed />
-    </div>
-  );
+  return <hr className={cn('border-0 border-t border-line', className)} aria-hidden="true" />;
 }

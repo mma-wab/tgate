@@ -2,7 +2,6 @@ import { useI18n } from '../../i18n';
 import { faqItems } from '../../i18n/content';
 import { Accordion } from '../ui/Accordion';
 import { Container, Section, SectionHeading } from '../ui/LayoutPrimitives';
-import { SketchCircle, SketchRuleDashed } from '../ui/Doodles';
 
 export function HowPreview() {
   const { t } = useI18n();
@@ -13,7 +12,7 @@ export function HowPreview() {
   ];
 
   return (
-    <Section id="how-it-works" className="scroll-mt-20 py-8 sm:py-10">
+    <Section id="how-it-works" className="scroll-mt-20 border-t border-line/70 py-12 sm:py-16">
       <Container>
         <SectionHeading
           eyebrow={t('home.how.eyebrow')}
@@ -21,16 +20,14 @@ export function HowPreview() {
           description={t('home.how.subtitle')}
         />
 
-        <ol className="mt-7 grid gap-6 sm:grid-cols-3 sm:gap-5">
+        <ol className="mt-9 grid gap-8 sm:grid-cols-3 sm:gap-6">
           {steps.map((step, index) => (
-            <li key={step.title} className="flex items-start gap-3">
-              <SketchCircle className="mt-0.5 h-8 w-9 shrink-0 text-[12px] font-bold text-brand">
-                {index + 1}
-              </SketchCircle>
-              <div className="min-w-0">
-                <h3 className="text-[14px] font-bold text-ink">{step.title}</h3>
-                <p className="mt-1 text-[12.5px] leading-6 text-muted">{step.body}</p>
-              </div>
+            <li key={step.title} className="space-y-2.5">
+              <span className="num font-mono text-xs font-semibold text-brand">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <h3 className="text-[15.5px] font-bold text-ink">{step.title}</h3>
+              <p className="text-[13.5px] leading-relaxed text-muted">{step.body}</p>
             </li>
           ))}
         </ol>
@@ -48,13 +45,10 @@ export function FaqPreview() {
   }));
 
   return (
-    <Section id="faq" className="scroll-mt-20 py-8 sm:py-10">
+    <Section id="faq" className="scroll-mt-20 border-t border-line/70 py-12 sm:py-16">
       <Container className="max-w-3xl">
         <SectionHeading eyebrow={t('home.faq.eyebrow')} title={t('home.faq.title')} />
-        <div className="mt-4">
-          <SketchRuleDashed />
-        </div>
-        <Accordion items={items} defaultOpenFirst />
+        <Accordion items={items} defaultOpenFirst className="mt-7" />
       </Container>
     </Section>
   );

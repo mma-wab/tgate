@@ -11,7 +11,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "npm run data:sync && vite",
+    "dev": "npm run data:sync && vite --host 0.0.0.0 --port 3000",
     "build": "npm run typecheck && npm run data:sync && vite build && npm run seo",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",

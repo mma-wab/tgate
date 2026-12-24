@@ -207,60 +207,62 @@
 
 @layer components {
   /*
-   * Sketch surfaces. The asymmetric radii plus a soft second pencil pass read as
-   * hand-drawn outlines without any raster texture or heavy shadows.
+   * Calm paper surfaces: clean hairline borders carry the layout while the
+   * hand-drawn touch is reserved for the hero CTA, underline, and plane sketch.
    */
   .sketch {
     position: relative;
-    border: 1.5px solid var(--line-strong);
-    border-radius: 1.5rem 1.05rem 1.6rem 1.15rem / 1.15rem 1.6rem 1.05rem 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 1.125rem;
     background-color: var(--surface);
-    box-shadow: 1.5px 2px 0 -0.5px color-mix(in srgb, var(--line-strong) 45%, transparent);
+    box-shadow: var(--shadow-card-val);
   }
 
   .sketch-sm {
-    border: 1.5px solid var(--line-strong);
-    border-radius: 0.95rem 0.6rem 1rem 0.65rem / 0.65rem 1rem 0.6rem 0.95rem;
-    box-shadow: 1px 1.5px 0 -0.5px color-mix(in srgb, var(--line-strong) 40%, transparent);
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
   }
 
   .sketch-pill {
-    border: 1.5px solid var(--line-strong);
-    border-radius: 1.6rem 1.25rem 1.7rem 1.3rem / 1.3rem 1.7rem 1.25rem 1.6rem;
-    box-shadow: 1px 1.5px 0 -0.5px color-mix(in srgb, var(--line-strong) 40%, transparent);
+    border: 1px solid var(--line);
+    border-radius: 9999px;
   }
 
   .sketch-dashed {
-    border: 1.5px dashed color-mix(in srgb, var(--line-strong) 85%, transparent);
-    border-radius: 1.5rem 1.05rem 1.6rem 1.15rem / 1.15rem 1.6rem 1.05rem 1.5rem;
+    border: 1px dashed var(--line-strong);
+    border-radius: 1.125rem;
+  }
+
+  .hero-sketch-cta {
+    border: 1.5px solid var(--brand-strong);
+    border-radius: 1.4rem 1.15rem 1.45rem 1.2rem / 1.2rem 1.45rem 1.15rem 1.4rem;
+    box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--brand) 55%, transparent);
   }
 
   .sketch-lift {
     transition:
-      border-color 160ms ease,
-      box-shadow 160ms ease,
-      background-color 160ms ease,
-      transform 160ms ease;
+      border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .sketch-lift:hover {
-    border-color: color-mix(in srgb, var(--brand) 55%, var(--line-strong));
-    box-shadow:
-      1.5px 2px 0 -0.5px color-mix(in srgb, var(--brand) 30%, transparent),
-      0 8px 20px -14px rgba(34, 159, 216, 0.55);
+    border-color: color-mix(in srgb, var(--brand) 45%, var(--line-strong));
+    box-shadow: var(--shadow-lift-val);
   }
 
-  /* Irregular focus ring that matches the sketch language. */
   .sketch:focus-visible,
   .sketch-sm:focus-visible,
-  .sketch-pill:focus-visible {
+  .sketch-pill:focus-visible,
+  .hero-sketch-cta:focus-visible {
     outline: 2px solid var(--brand);
     outline-offset: 3px;
   }
 
   .paper-dots {
     background-image: radial-gradient(
-      color-mix(in srgb, var(--ink) 7%, transparent) 1px,
+      color-mix(in srgb, var(--ink) 6%, transparent) 1px,
       transparent 1.2px
     );
     background-size: 26px 26px;
@@ -278,7 +280,7 @@
   .card-surface {
     background-color: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 1.5rem;
+    border-radius: 1.125rem;
     box-shadow: var(--shadow-card-val);
   }
 

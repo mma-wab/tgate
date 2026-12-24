@@ -5,25 +5,24 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'outline' | 'sof
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon';
 
 const base =
-  'inline-flex select-none items-center justify-center gap-2 font-semibold transition-all duration-150 active:translate-y-px disabled:pointer-events-none disabled:opacity-45';
+  'inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-xl font-semibold transition-colors duration-150 active:translate-y-px disabled:pointer-events-none disabled:opacity-45';
 
 const variants: Record<ButtonVariant, string> = {
-  primary:
-    'sketch-pill border-brand-strong bg-brand text-white hover:bg-brand-strong hover:border-brand-strong',
+  primary: 'border border-brand-strong bg-brand text-white hover:bg-brand-strong',
   secondary:
-    'sketch-pill border-line-strong bg-surface text-ink hover:border-brand/60 hover:bg-brand-soft/50',
-  ghost: 'rounded-2xl text-ink-soft hover:bg-surface-2 hover:text-ink',
+    'border border-line bg-surface text-ink-soft hover:border-line-strong hover:bg-surface-2 hover:text-ink',
+  ghost: 'text-ink-soft hover:bg-surface-2 hover:text-ink',
   outline:
-    'sketch-pill border-line-strong bg-transparent text-ink hover:border-brand/60 hover:bg-brand-soft/40',
-  soft: 'sketch-pill border-transparent bg-brand-soft text-brand-ink hover:border-brand/30',
-  danger: 'sketch-pill border-danger/30 bg-danger-soft text-danger hover:border-danger/50',
+    'border border-line bg-transparent text-ink-soft hover:border-line-strong hover:text-ink',
+  soft: 'bg-brand-soft text-brand-ink hover:bg-brand/15',
+  danger: 'border border-danger/25 bg-danger-soft text-danger hover:border-danger/45',
 };
 
 const sizes: Record<ButtonSize, string> = {
   sm: 'h-9 px-3.5 text-[13px]',
   md: 'h-11 px-5 text-sm',
   lg: 'h-13 px-6 text-[15px]',
-  icon: 'size-11 rounded-2xl',
+  icon: 'size-10',
 };
 
 export function buttonStyles(

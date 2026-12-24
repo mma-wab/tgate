@@ -19,34 +19,27 @@ import { Button } from '../ui/Button';
 import { Container, Section } from '../ui/LayoutPrimitives';
 import { EmptyState, ErrorState, Skeleton } from '../ui/Feedback';
 import {
-  BoltIcon,
   CheckIcon,
+  CloseIcon,
   CopyIcon,
-  PinIcon,
   RefreshIcon,
   SearchIcon,
-  CloseIcon,
-  ShieldIcon,
   TelegramPlaneIcon,
 } from '../ui/SketchIcons';
 
-const statusTone: Record<FeaturedStatus, { dot: string; label: TranslationKey }> = {
-  online: { dot: 'bg-success', label: 'home.featured.status.online' },
-  checking: { dot: 'bg-warning', label: 'home.featured.status.checking' },
-  offline: { dot: 'bg-danger', label: 'home.featured.status.offline' },
-  unknown: { dot: 'bg-muted', label: 'home.featured.status.unknown' },
+const statusLabels: Record<FeaturedStatus, TranslationKey> = {
+  online: 'home.featured.status.online',
+  checking: 'home.featured.status.checking',
+  offline: 'home.featured.status.offline',
+  unknown: 'home.featured.status.unknown',
 };
 
-function StatusIndicator({ status }: { status: FeaturedStatus }) {
-  const { t } = useI18n();
-  const tone = statusTone[status];
-  return (
-    <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-ink-soft">
-      <span className={cn('size-2 rounded-full', tone.dot)} aria-hidden="true" />
-      {t(tone.label)}
-    </span>
-  );
-}
+const statusTextTone: Record<FeaturedStatus, string> = {
+  online: 'text-success',
+  checking: 'text-warning',
+  offline: 'text-danger',
+  unknown: 'text-muted',
+};
 
 function ProxyRow({ proxy, index }: { proxy: FeaturedProxyRecord; index: number }) {
   const { t, lang } = useI18n();
@@ -59,11 +52,10 @@ function ProxyRow({ proxy, index }: { proxy: FeaturedProxyRecord; index: number 
   const tgLink = buildFeaturedTelegramTgLink(proxy);
   const country = countryLabel(proxy.country, lang);
   const fast = proxy.latencyMs !== null && proxy.latencyMs < 200;
+  const showStatusText = proxy.status !== 'online';
 
   const handleConnect = async (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-
-    // Straight to the Telegram app; no intermediate page and no extra tab.
     const opened = await openTelegramLink(tgLink);
     if (!opened) push(t('home.handoff.toast'), 'info');
   };
@@ -79,68 +71,67 @@ function ProxyRow({ proxy, index }: { proxy: FeaturedProxyRecord; index: number 
   return (
     <motion.li
       layout
-      initial={reduceMotion ? false : { opacity: 0, y: 5 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 4 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{
-        duration: reduceMotion ? 0 : 0.2,
-        delay: reduceMotion ? 0 : Math.min(index * 0.015, 0.12),
-        ease: 'easeOut',
+        duration: reduceMotion ? 0 : 0.18,
+        delay: reduceMotion ? 0 : Math.min(index * 0.012, 0.1),
+        ease: [0.16, 1, 0.3, 1],
       }}
-      className={cn(
-        'grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2.5 px-4 py-3.5 transition-colors hover:bg-brand-soft/35 sm:grid-cols-[auto_minmax(0,1fr)_auto_auto_auto] sm:py-3',
-        index > 0 && 'border-t border-dashed border-line',
-      )}
+      className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 py-3.5 transition-colors duration-150 hover:bg-surface-2/60 sm:flex-nowrap sm:px-5"
     >
-      <span className="num row-span-1 inline-flex h-7 min-w-8 items-center justify-center rounded-[0.7rem] border border-line bg-surface-2 px-1.5 font-mono text-[11px] font-bold text-muted">
-        {String(proxy.rank).padStart(2, '0')}
-      </span>
+      {/* Index + Server & quiet inline metadata */}
+      <div className="flex min-w-0 flex-1 items-center gap-3.5">
+        <span className="num w-6 shrink-0 text-start font-mono text-xs font-medium text-muted">
+          {String(proxy.rank).padStart(2, '0')}
+        </span>
 
-      <div className="min-w-0">
-        <p
-          dir="ltr"
-          title={proxy.server}
-          className="truncate text-start font-mono text-[13px] font-semibold text-ink"
-        >
-          {proxy.server}
-        </p>
-        {country ? (
-          <p className="mt-0.5 flex items-center gap-1 text-[11px] text-muted">
-            <PinIcon className="size-3" />
-            <span className="truncate">{country}</span>
+        <div className="min-w-0 flex-1">
+          <p
+            dir="ltr"
+            title={proxy.server}
+            className="truncate text-start font-mono text-[13.5px] font-semibold text-ink"
+          >
+            {proxy.server}
           </p>
-        ) : null}
+          {(country || showStatusText) ? (
+            <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-muted">
+              {country ? <span className="truncate">{country}</span> : null}
+              {country && showStatusText ? (
+                <span className="text-line-strong" aria-hidden="true">·</span>
+              ) : null}
+              {showStatusText ? (
+                <span className={cn('font-medium', statusTextTone[proxy.status])}>
+                  {t(statusLabels[proxy.status])}
+                </span>
+              ) : null}
+            </p>
+          ) : null}
+        </div>
       </div>
 
-      <div className="flex items-center justify-self-end sm:justify-self-auto">
+      {/* Latency (unboxed tabular text) + Actions */}
+      <div className="flex w-full shrink-0 items-center justify-between gap-3 sm:w-auto sm:justify-end">
         <span
+          dir="ltr"
           title={t('home.featured.latency')}
           className={cn(
-            'num inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[11.5px] font-bold',
-            fast ? 'bg-success-soft text-success' : 'bg-surface-2 text-muted',
+            'num min-w-[4.5rem] font-mono text-[13px] font-semibold sm:text-end',
+            fast ? 'text-success' : 'text-muted',
           )}
         >
-          <BoltIcon className="size-3" />
           {proxy.latencyMs === null
             ? '—'
             : `${formatNumber(Math.round(proxy.latencyMs), lang)} ms`}
         </span>
-      </div>
 
-      <span className="hidden sm:inline-flex">
-        <StatusIndicator status={proxy.status} />
-      </span>
-
-      <div className="col-span-3 flex items-center justify-between gap-2 sm:col-span-1 sm:justify-end">
-        <span className="sm:hidden">
-          <StatusIndicator status={proxy.status} />
-        </span>
-        <div className="flex flex-1 items-center gap-2 sm:flex-none">
+        <div className="flex flex-1 items-center justify-end gap-2 sm:flex-none">
           <a
             href={tgLink}
             onClick={handleConnect}
             aria-label={`${t('home.featured.connect')} — ${proxy.server}`}
             title={t('home.featured.connectHint')}
-            className="sketch-pill inline-flex h-9 flex-1 items-center justify-center gap-1.5 border-brand/30 bg-brand-soft px-3.5 text-[12.5px] font-bold text-brand-ink transition-colors hover:border-brand hover:bg-brand hover:text-white sm:flex-none"
+            className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-brand-soft px-4 text-[13px] font-semibold text-brand-ink transition-colors duration-150 hover:bg-brand hover:text-white sm:h-9 sm:flex-none sm:px-3.5"
           >
             <TelegramPlaneIcon className="size-4" />
             <span>{t('home.featured.connect')}</span>
@@ -150,7 +141,7 @@ function ProxyRow({ proxy, index }: { proxy: FeaturedProxyRecord; index: number 
             onClick={() => void handleCopy()}
             title={t('home.featured.copyLink')}
             aria-label={`${t('home.featured.copyLink')} — ${proxy.server}`}
-            className="sketch-sm inline-flex size-9 items-center justify-center text-muted transition hover:border-brand/50 hover:text-brand"
+            className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl text-muted transition-colors duration-150 hover:bg-surface-3 hover:text-ink sm:size-9"
           >
             {copied ? (
               <CheckIcon className="size-4 text-success" />
@@ -166,13 +157,18 @@ function ProxyRow({ proxy, index }: { proxy: FeaturedProxyRecord; index: number 
 
 function ProxyRowSkeleton() {
   return (
-    <li className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-4">
-      <Skeleton className="size-7 rounded-lg" />
-      <div className="space-y-1.5">
-        <Skeleton className="h-3.5 w-40 rounded-md" />
-        <Skeleton className="h-2.5 w-20 rounded-md" />
+    <li className="flex items-center justify-between gap-4 px-5 py-4">
+      <div className="flex items-center gap-3.5">
+        <Skeleton className="h-3.5 w-5 rounded" />
+        <div className="space-y-2">
+          <Skeleton className="h-3.5 w-44 rounded" />
+          <Skeleton className="h-3 w-20 rounded" />
+        </div>
       </div>
-      <Skeleton className="h-6 w-16 rounded-full" />
+      <div className="flex items-center gap-3">
+        <Skeleton className="h-3.5 w-14 rounded" />
+        <Skeleton className="h-9 w-24 rounded-xl" />
+      </div>
     </li>
   );
 }
@@ -186,11 +182,10 @@ export function FeaturedProxies() {
   const isReady = status === 'ready' && dataset !== null;
 
   const [query, setQuery] = useState('');
-  const [filterMode, setFilterMode] = useState<'all' | 'online' | 'fast'>('all');
+  const [filterMode, setFilterMode] = useState<'all' | 'fast'>('all');
 
   const filteredProxies = useMemo(() => {
     return proxies.filter((proxy) => {
-      if (filterMode === 'online' && proxy.status !== 'online') return false;
       if (filterMode === 'fast' && (proxy.latencyMs === null || proxy.latencyMs >= 200)) return false;
 
       if (!query.trim()) return true;
@@ -224,58 +219,34 @@ export function FeaturedProxies() {
   };
 
   return (
-    <Section id="proxies" className="scroll-mt-20 pt-7 pb-6 sm:pt-9 sm:pb-8">
+    <Section id="proxies" className="scroll-mt-20 border-t border-line/70 pt-10 pb-10 sm:pt-12 sm:pb-12">
       <Container>
-        <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
-          <div>
-            <h2 className="text-[1.45rem] leading-tight font-extrabold text-ink sm:text-[1.7rem]">
-              {t('home.featured.title')}
-            </h2>
-            <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] text-muted">
-              {lastUpdatedLabel ? (
-                <span title={lastUpdated ? formatDateTime(lastUpdated, lang) : undefined}>
-                  {lastUpdatedLabel}
-                </span>
-              ) : null}
+        {/* Clean section heading + unboxed freshness metadata */}
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h2 className="text-[1.45rem] font-bold leading-snug text-ink sm:text-[1.75rem]">
+            {t('home.featured.title')}
+          </h2>
+          {lastUpdatedLabel ? (
+            <p
+              className="flex flex-wrap items-center gap-x-2 text-[12.5px] text-muted"
+              title={lastUpdated ? formatDateTime(lastUpdated, lang) : undefined}
+            >
+              <span>{lastUpdatedLabel}</span>
               {isReady && proxies.length > 0 ? (
-                <span className="inline-flex items-center gap-1.5">
-                  <span aria-hidden="true" className="text-line-strong">
-                    ·
-                  </span>
-                  <span
-                    className={cn(
-                      'inline-flex items-center gap-1 font-semibold',
-                      stale ? 'text-warning' : 'text-success',
-                    )}
-                  >
-                    <span
-                      className={cn(
-                        'size-1.5 rounded-full',
-                        stale ? 'bg-warning' : 'bg-success',
-                      )}
-                      aria-hidden="true"
-                    />
+                <>
+                  <span className="text-line-strong" aria-hidden="true">·</span>
+                  <span className={cn('font-medium', stale ? 'text-warning' : 'text-success')}>
                     {t(stale ? 'home.featured.stale' : 'home.featured.fresh')}
                   </span>
-                </span>
+                </>
               ) : null}
             </p>
-          </div>
-
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => void handleRefresh()}
-            loading={refreshing}
-            iconLeft={<RefreshIcon className="size-3.5" />}
-            className="shrink-0"
-          >
-            {refreshing ? t('home.featured.refreshing') : t('home.featured.refresh')}
-          </Button>
+          ) : null}
         </div>
 
+        {/* Single unified toolbar: search + segmented filter + refresh */}
         {isReady && proxies.length > 0 ? (
-          <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
             <div className="relative w-full sm:max-w-xs">
               <SearchIcon className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
               <input
@@ -284,14 +255,14 @@ export function FeaturedProxies() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t('directory.searchPlaceholder')}
                 aria-label={t('directory.searchLabel')}
-                className="sketch-sm h-10 w-full bg-surface ps-9 pe-9 text-[12.5px] text-ink placeholder:text-muted focus:border-brand focus:outline-none"
+                className="h-10 w-full rounded-xl border border-line bg-surface ps-9 pe-9 text-[13px] text-ink placeholder:text-muted transition-colors focus:border-brand focus:outline-none"
               />
               {query ? (
                 <button
                   type="button"
                   onClick={() => setQuery('')}
                   aria-label={t('common.close')}
-                  className="absolute end-2 top-1/2 inline-flex size-7 -translate-y-1/2 items-center justify-center rounded-lg text-muted transition hover:text-ink"
+                  className="absolute end-1.5 top-1/2 inline-flex size-7 -translate-y-1/2 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-2 hover:text-ink"
                 >
                   <CloseIcon className="size-4" />
                 </button>
@@ -299,40 +270,59 @@ export function FeaturedProxies() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setFilterMode('all')}
-                aria-pressed={filterMode === 'all'}
-                className={cn(
-                  'sketch-pill h-8 px-3 text-[11.5px] font-semibold transition-colors',
-                  filterMode === 'all'
-                    ? 'border-brand bg-brand text-white'
-                    : 'bg-surface text-ink-soft hover:border-brand/50',
-                )}
+              <div
+                className="inline-flex items-center rounded-xl bg-surface-2 p-1"
+                role="group"
+                aria-label={t('home.featured.title')}
               >
-                {t('directory.allStatuses')} ({proxies.length})
-              </button>
-              <button
-                type="button"
-                onClick={() => setFilterMode('fast')}
-                aria-pressed={filterMode === 'fast'}
-                className={cn(
-                  'sketch-pill inline-flex h-8 items-center gap-1 px-3 text-[11.5px] font-semibold transition-colors',
-                  filterMode === 'fast'
-                    ? 'border-brand bg-brand text-white'
-                    : 'bg-surface text-ink-soft hover:border-brand/50',
-                )}
+                <button
+                  type="button"
+                  onClick={() => setFilterMode('all')}
+                  aria-pressed={filterMode === 'all'}
+                  className={cn(
+                    'h-8 whitespace-nowrap rounded-lg px-3 text-[12.5px] font-medium transition-colors',
+                    filterMode === 'all'
+                      ? 'bg-surface text-ink shadow-sm'
+                      : 'text-muted hover:text-ink',
+                  )}
+                >
+                  {t('directory.allStatuses')} ({proxies.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFilterMode('fast')}
+                  aria-pressed={filterMode === 'fast'}
+                  className={cn(
+                    'num h-8 whitespace-nowrap rounded-lg px-3 text-[12.5px] font-medium transition-colors',
+                    filterMode === 'fast'
+                      ? 'bg-surface text-ink shadow-sm'
+                      : 'text-muted hover:text-ink',
+                  )}
+                >
+                  &lt; 200 ms ({fastCount})
+                </button>
+              </div>
+
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => void handleRefresh()}
+                loading={refreshing}
+                iconLeft={<RefreshIcon className="size-3.5" />}
+                className="h-10"
               >
-                <BoltIcon className="size-3.5" />
-                &lt; 200 ms ({fastCount})
-              </button>
+                {refreshing ? t('home.featured.refreshing') : t('home.featured.refresh')}
+              </Button>
             </div>
           </div>
         ) : null}
 
         <div className="mt-4">
           {status === 'loading' && dataset === null ? (
-            <ul className="sketch overflow-hidden" aria-hidden="true">
+            <ul
+              className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface"
+              aria-hidden="true"
+            >
               {Array.from({ length: 6 }, (_, index) => (
                 <ProxyRowSkeleton key={index} />
               ))}
@@ -368,7 +358,7 @@ export function FeaturedProxies() {
           ) : null}
 
           {isReady && filteredProxies.length > 0 ? (
-            <ul className="sketch overflow-hidden">
+            <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
               {filteredProxies.map((proxy, index) => (
                 <ProxyRow key={proxy.id} proxy={proxy} index={index} />
               ))}
@@ -377,8 +367,7 @@ export function FeaturedProxies() {
         </div>
 
         {isReady && proxies.length > 0 ? (
-          <p className="mt-3 flex items-start gap-1.5 text-[11px] leading-5 text-muted">
-            <ShieldIcon className="mt-px size-3.5 shrink-0 text-brand" />
+          <p className="mt-3.5 text-[12px] leading-relaxed text-muted">
             {t('home.featured.footerNote')}
           </p>
         ) : null}

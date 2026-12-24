@@ -24,9 +24,9 @@ export function EmptyState({
   titleAs?: 'h1' | 'h2' | 'h3';
 }) {
   return (
-    <div className={cn('sketch-dashed px-6 py-10 text-center sm:px-10', className)}>
+    <div className={cn('rounded-2xl border border-line bg-surface px-6 py-12 text-center sm:px-10', className)}>
       <div className="mx-auto flex max-w-md flex-col items-center">
-        <span className="mb-4 flex size-11 items-center justify-center rounded-2xl border border-line bg-surface-2 text-brand">
+        <span className="mb-4 flex size-11 items-center justify-center rounded-xl bg-surface-2 text-brand">
           <Icon className="size-5" />
         </span>
         <Title className="text-base font-bold">{title}</Title>
@@ -52,8 +52,8 @@ export function ErrorState({
 }) {
   const { t } = useI18n();
   return (
-    <div className="sketch-dashed border-danger/40 bg-danger-soft/30 px-6 py-9 text-center">
-      <span className="mx-auto mb-3 flex size-11 items-center justify-center rounded-2xl bg-danger-soft text-danger">
+    <div className="rounded-2xl border border-danger/25 bg-danger-soft/40 px-6 py-10 text-center">
+      <span className="mx-auto mb-3 flex size-11 items-center justify-center rounded-xl bg-danger-soft text-danger">
         <AlertIcon className="size-5" />
       </span>
       <h3 className="text-base font-bold">{title}</h3>
@@ -94,7 +94,7 @@ export function InlineNote({
   return (
     <div
       role={tone === 'danger' ? 'alert' : tone === 'warning' ? 'status' : undefined}
-      className={cn('sketch-sm px-4 py-3 text-[12.5px] leading-6', tones[tone], className)}
+      className={cn('rounded-xl border px-4 py-3 text-[13px] leading-relaxed', tones[tone], className)}
     >
       {children}
     </div>

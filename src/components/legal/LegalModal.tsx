@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { useI18n } from '../../i18n';
 import { legalContent } from '../../i18n/content';
 import { CloseIcon, ShieldIcon } from '../ui/SketchIcons';
-import { SketchRuleDashed } from '../ui/Doodles';
 
 export type LegalKind = 'privacy' | 'terms' | 'guidelines';
 
@@ -46,8 +45,8 @@ export function LegalModal({
         onClick={onClose}
         aria-hidden="true"
       />
-      <div className="sketch relative z-10 flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden">
-        <div className="flex items-center justify-between px-6 py-4">
+      <div className="relative z-10 flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-lift">
+        <div className="flex items-center justify-between border-b border-line px-6 py-4">
           <div className="flex items-center gap-2">
             <ShieldIcon className="size-5 text-brand" />
             <h2 id="legal-modal-title" className="text-base font-bold text-ink">
@@ -58,27 +57,26 @@ export function LegalModal({
             type="button"
             onClick={onClose}
             aria-label={t('common.close')}
-            className="sketch-sm inline-flex size-9 items-center justify-center text-muted transition hover:border-brand/50 hover:text-ink"
+            className="inline-flex size-9 items-center justify-center rounded-xl text-muted transition-colors hover:bg-surface-2 hover:text-ink"
           >
             <CloseIcon className="size-4" />
           </button>
         </div>
-        <SketchRuleDashed className="mx-6" />
 
         <div className="flex-1 space-y-6 overflow-y-auto px-6 py-6">
           {sections.map((section, index) => (
             <div key={index} className="space-y-2">
               <h3 className="text-sm font-semibold text-ink">{section.heading}</h3>
               {section.paragraphs?.map((p, i) => (
-                <p key={i} className="text-[13px] leading-6 text-muted">
+                <p key={i} className="text-[13.5px] leading-relaxed text-muted">
                   {p}
                 </p>
               ))}
               {section.bullets && (
                 <ul className="mt-2 space-y-1.5">
                   {section.bullets.map((b, bi) => (
-                    <li key={bi} className="flex items-start gap-2 text-[13px] leading-6 text-muted">
-                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand" />
+                    <li key={bi} className="flex items-start gap-2.5 text-[13.5px] leading-relaxed text-muted">
+                      <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-brand" />
                       <span>{b}</span>
                     </li>
                   ))}
@@ -88,11 +86,11 @@ export function LegalModal({
           ))}
         </div>
 
-        <div className="flex justify-end px-6 py-3.5">
+        <div className="flex justify-end border-t border-line px-6 py-3.5">
           <button
             type="button"
             onClick={onClose}
-            className="sketch-pill h-9 bg-surface px-4 text-xs font-semibold text-ink transition hover:border-brand/50"
+            className="h-9 rounded-xl border border-line bg-surface px-4 text-[13px] font-semibold text-ink transition-colors hover:bg-surface-2"
           >
             {t('common.close')}
           </button>

@@ -7,7 +7,6 @@ import { MobileMenu } from './MobileMenu';
 import { Container } from '../ui/LayoutPrimitives';
 import { NAV_ENTRIES } from './navigation';
 import { MenuIcon } from '../ui/SketchIcons';
-import { SketchRule } from '../ui/Doodles';
 
 export function Header() {
   const { t } = useI18n();
@@ -26,26 +25,26 @@ export function Header() {
     <>
       <header
         className={cn(
-          'sticky top-0 z-40 bg-page/85 backdrop-blur-md transition-colors duration-200',
-          scrolled && 'bg-page/95',
+          'sticky top-0 z-40 border-b bg-page/90 backdrop-blur-md transition-colors duration-200',
+          scrolled ? 'border-line bg-page/95' : 'border-transparent',
         )}
       >
-        <Container className="flex h-16 items-center justify-between gap-4">
+        <Container className="flex h-16 items-center justify-between gap-6">
           <Logo onClick={closeMenu} />
 
-          <nav aria-label={t('nav.main')} className="hidden items-center gap-6 md:flex">
+          <nav aria-label={t('nav.main')} className="hidden items-center gap-7 md:flex">
             {NAV_ENTRIES.map((entry) => (
               <a
                 key={entry.href}
                 href={entry.href}
-                className="border-b-2 border-dashed border-transparent pb-0.5 text-[13.5px] font-semibold text-ink-soft transition-colors hover:border-brand/50 hover:text-ink"
+                className="whitespace-nowrap shrink-0 text-[14px] font-medium text-ink-soft transition-colors hover:text-ink"
               >
                 {t(entry.key)}
               </a>
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5">
             <LanguageSwitcher className="hidden min-[420px]:inline-flex" />
             <ThemeToggle />
             <button
@@ -54,17 +53,12 @@ export function Header() {
               aria-label={t('nav.openMenu')}
               aria-expanded={menuOpen}
               aria-controls="mobile-navigation"
-              className="sketch-sm inline-flex size-10 items-center justify-center text-ink-soft transition hover:border-brand/50 hover:text-ink md:hidden"
+              className="inline-flex size-10 items-center justify-center rounded-xl text-ink-soft transition-colors hover:bg-surface-2 hover:text-ink md:hidden"
             >
               <MenuIcon className="size-5" />
             </button>
           </div>
         </Container>
-
-        {/* Pencil rule instead of a conventional 1px border */}
-        <div className={cn('transition-opacity duration-200', scrolled ? 'opacity-100' : 'opacity-0')}>
-          <SketchRule />
-        </div>
       </header>
 
       <MobileMenu open={menuOpen} onClose={closeMenu} />
