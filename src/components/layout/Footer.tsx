@@ -82,7 +82,6 @@ export function Footer() {
               </a>
             </nav>
           </div>
-          <p className="mt-4 text-[12px] leading-relaxed text-muted">{t('app.independent')}</p>
         </Container>
       </footer>
 

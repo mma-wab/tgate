@@ -5,7 +5,6 @@
 const ar = {
   'app.name': 'T-Gate · بوابة بروكسيات تيليجرام',
   'app.shortName': 'T-Gate',
-  'app.independent': 'مشروع مجتمعي مستقل، غير تابع لتلغرام.',
 
   'nav.home': 'الرئيسية',
   'nav.proxies': 'البروكسيات',
@@ -188,7 +187,6 @@ const ar = {
   'home.featured.status.unknown': 'غير معروف',
   'home.featured.meta.region': 'منطقة الفحص',
   'home.featured.secretNote': 'المفتاح جزء من رابط الاتصال، ولا يظهر في واجهة البطاقة.',
-  'home.featured.footerNote': 'الاختبار يثبت توفر الاتصال فقط، وليس أمان المشغّل.',
 
   'home.directory.eyebrow': 'من الدليل',
   'home.directory.title': 'أسرع البروكسيات المتاحة',
@@ -201,13 +199,9 @@ const ar = {
 
   'home.how.eyebrow': 'ثلاث خطوات',
   'home.how.title': 'من البحث إلى الاتصال، دون تعقيد',
-  'home.how.subtitle': 'لا حاجة لحساب أو إعدادات شبكة. رابط واحد يفتح تأكيد البروكسي داخل تلغرام.',
   'home.how.step1.title': 'قارن الخيارات',
-  'home.how.step1.body': 'افلتر بحسب الحالة والدولة والاستجابة، وافتح التفاصيل لقراءة سجل الفحص.',
   'home.how.step2.title': 'انسخ أو اتصل',
-  'home.how.step2.body': 'استخدم زر الاتصال لينتقل بك إلى تطبيق تلغرام مباشرة، أو انسخ العنوان وأضفه يدويًا.',
   'home.how.step3.title': 'أكّد داخل التطبيق',
-  'home.how.step3.body': 'يراجع تلغرام بيانات البروكسي ثم يطلب تأكيدك قبل تفعيله.',
   'home.how.cta': 'دليل الإعداد لكل منصة',
 
   'home.security.eyebrow': 'قبل أن تتصل',
@@ -584,7 +578,6 @@ export type Dictionary = Record<TranslationKey, string>;
 const en: Dictionary = {
   'app.name': 'T-Gate · Telegram Proxy Portal',
   'app.shortName': 'T-Gate',
-  'app.independent': 'An independent community project, not affiliated with Telegram.',
 
   'nav.home': 'Home',
   'nav.proxies': 'Proxies',
@@ -770,7 +763,6 @@ const en: Dictionary = {
   'home.featured.meta.region': 'Check region',
   'home.featured.secretNote':
     'The secret is part of the connection link and is not shown in the card layout.',
-  'home.featured.footerNote': 'Verification proves availability only, not operator security.',
 
   'home.directory.eyebrow': 'From the directory',
   'home.directory.title': 'Fastest available proxies',
@@ -783,13 +775,9 @@ const en: Dictionary = {
 
   'home.how.eyebrow': 'Three steps',
   'home.how.title': 'From discovery to connection, without the clutter',
-  'home.how.subtitle': 'No account or network configuration. One link opens Telegram’s confirmation prompt.',
   'home.how.step1.title': 'Compare options',
-  'home.how.step1.body': 'Filter by status, country, and response time, then open details to read the check history.',
   'home.how.step2.title': 'Copy or connect',
-  'home.how.step2.body': 'Use Connect to jump straight into the Telegram app, or copy the address and add it manually.',
   'home.how.step3.title': 'Confirm in the app',
-  'home.how.step3.body': 'Telegram reviews the proxy details and asks for your confirmation before enabling it.',
   'home.how.cta': 'Setup guide for every platform',
 
   'home.security.eyebrow': 'Before you connect',

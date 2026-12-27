@@ -365,12 +365,6 @@ export function FeaturedProxies() {
             </ul>
           ) : null}
         </div>
-
-        {isReady && proxies.length > 0 ? (
-          <p className="mt-3.5 text-[12px] leading-relaxed text-muted">
-            {t('home.featured.footerNote')}
-          </p>
-        ) : null}
       </Container>
     </Section>
   );

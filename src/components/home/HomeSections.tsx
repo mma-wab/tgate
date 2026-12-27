@@ -6,28 +6,28 @@ import { Container, Section, SectionHeading } from '../ui/LayoutPrimitives';
 export function HowPreview() {
   const { t } = useI18n();
   const steps = [
-    { title: t('home.how.step1.title'), body: t('home.how.step1.body') },
-    { title: t('home.how.step2.title'), body: t('home.how.step2.body') },
-    { title: t('home.how.step3.title'), body: t('home.how.step3.body') },
+    t('home.how.step1.title'),
+    t('home.how.step2.title'),
+    t('home.how.step3.title'),
   ];
 
   return (
-    <Section id="how-it-works" className="scroll-mt-20 border-t border-line/70 py-12 sm:py-16">
+    <Section id="how-it-works" className="scroll-mt-20 border-t border-line/70 py-10 sm:py-14">
       <Container>
-        <SectionHeading
-          eyebrow={t('home.how.eyebrow')}
-          title={t('home.how.title')}
-          description={t('home.how.subtitle')}
-        />
+        <SectionHeading eyebrow={t('home.how.eyebrow')} title={t('home.how.title')} />
 
-        <ol className="mt-8 grid gap-7 sm:mt-9 md:grid-cols-3 md:gap-6">
-          {steps.map((step, index) => (
-            <li key={step.title} className="space-y-2.5">
-              <span className="num font-mono text-xs font-semibold text-brand">
+        <ol className="mt-6 grid grid-cols-1 gap-3 sm:mt-8 sm:grid-cols-3 sm:gap-5">
+          {steps.map((title, index) => (
+            <li
+              key={title}
+              className="flex items-center gap-3 border-t border-line pt-4 sm:flex-col sm:items-start sm:gap-2"
+            >
+              <span className="num font-mono text-xs font-semibold text-brand shrink-0">
                 {String(index + 1).padStart(2, '0')}
               </span>
-              <h3 className="text-[15.5px] font-bold text-ink">{step.title}</h3>
-              <p className="text-[13.5px] leading-relaxed text-muted">{step.body}</p>
+              <h3 className="text-[15px] font-bold leading-snug text-ink sm:text-[15.5px]">
+                {title}
+              </h3>
             </li>
           ))}
         </ol>
@@ -45,10 +45,10 @@ export function FaqPreview() {
   }));
 
   return (
-    <Section id="faq" className="scroll-mt-20 border-t border-line/70 py-12 sm:py-16">
+    <Section id="faq" className="scroll-mt-20 border-t border-line/70 py-10 sm:py-14">
       <Container className="max-w-3xl">
         <SectionHeading eyebrow={t('home.faq.eyebrow')} title={t('home.faq.title')} />
-        <Accordion items={items} defaultOpenFirst className="mt-7" />
+        <Accordion items={items} defaultOpenFirst className="mt-6 sm:mt-7" />
       </Container>
     </Section>
   );
