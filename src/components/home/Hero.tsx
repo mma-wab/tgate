@@ -10,8 +10,9 @@ import { Container } from '../ui/LayoutPrimitives';
 import { useCopy } from '../../hooks/useCopy';
 import { useNow } from '../../hooks/useNow';
 import { Skeleton } from '../ui/Feedback';
-import { SquiggleUnderline, TelegramSketch } from '../ui/Doodles';
+import { SquiggleUnderline } from '../ui/Doodles';
 import { CheckIcon, CopyIcon, TelegramPlaneIcon } from '../ui/SketchIcons';
+import { HeroGlassStack } from './HeroGlassStack';
 
 /**
  * Hero: calm hierarchy, unboxed live status, one unmistakable action,
@@ -32,6 +33,7 @@ export function Hero({
   const reduceMotion = useReducedMotion();
   const [copiedFastest, setCopiedFastest] = useState(false);
   const [handoffFailed, setHandoffFailed] = useState(false);
+  const [ctaHovered, setCtaHovered] = useState(false);
 
   const link = topProxy ? buildFeaturedTelegramLink(topProxy) : '';
   const tgLink = topProxy ? buildFeaturedTelegramTgLink(topProxy) : '';
@@ -70,7 +72,7 @@ export function Hero({
 
   return (
     <section id="top" className="relative scroll-mt-20">
-      <Container className="grid gap-10 pt-10 pb-12 sm:pt-14 sm:pb-16 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-center lg:gap-12">
+      <Container className="grid gap-10 pt-10 pb-12 sm:pt-14 sm:pb-16 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-center lg:gap-12">
         <motion.div {...motionProps} className="min-w-0">
           {/* Unboxed live status line */}
           <p className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-medium text-muted">
@@ -115,6 +117,10 @@ export function Hero({
                 <a
                   href={tgLink}
                   onClick={handleConnect}
+                  onMouseEnter={() => setCtaHovered(true)}
+                  onMouseLeave={() => setCtaHovered(false)}
+                  onFocus={() => setCtaHovered(true)}
+                  onBlur={() => setCtaHovered(false)}
                   aria-label={`${t('home.featured.connect')} — ${topProxy.server}`}
                   className="hero-sketch-cta group flex h-14 w-full items-center justify-center gap-2.5 bg-brand px-6 text-white transition-colors duration-150 hover:bg-brand-strong active:translate-y-px sm:h-15"
                 >
@@ -192,9 +198,14 @@ export function Hero({
           </div>
         </motion.div>
 
-        {/* Single signature decorative illustration */}
-        <div className="relative mx-auto hidden w-full max-w-[270px] sm:block" aria-hidden="true">
-          <TelegramSketch className="w-full" />
+        {/* Interactive Layered 3D Glass Stack */}
+        <div className="relative mx-auto hidden min-h-[340px] w-full max-w-[340px] items-center justify-center sm:flex lg:min-h-[360px]">
+          <HeroGlassStack
+            onlineCount={online}
+            latencyMs={topProxy?.latencyMs ?? latency}
+            topProxy={topProxy}
+            ctaHovered={ctaHovered}
+          />
         </div>
       </Container>
     </section>

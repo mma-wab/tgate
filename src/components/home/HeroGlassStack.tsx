@@ -1,0 +1,342 @@
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
+import { useRef, useState } from 'react';
+import { useI18n } from '../../i18n';
+import { cn } from '../../lib/cn';
+import { formatNumber } from '../../lib/format';
+import type { FeaturedProxyRecord } from '../../types/top-proxy';
+import { GlobeIcon, ShieldIcon, TelegramPlaneIcon } from '../ui/SketchIcons';
+
+interface HeroGlassStackProps {
+  onlineCount: number;
+  latencyMs: number | null;
+  topProxy?: FeaturedProxyRecord | null;
+  ctaHovered: boolean;
+}
+
+const TILT_SPRING = { stiffness: 160, damping: 24, mass: 0.9 };
+const LAYER_SPRING = { type: 'spring' as const, stiffness: 220, damping: 26, mass: 0.8 };
+
+export function HeroGlassStack({
+  onlineCount,
+  latencyMs,
+  topProxy,
+  ctaHovered,
+}: HeroGlassStackProps) {
+  const { t, lang, dir } = useI18n();
+  const reduceMotion = useReducedMotion();
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [stackHovered, setStackHovered] = useState(false);
+  const [activeLayer, setActiveLayer] = useState<0 | 1 | 2>(1);
+
+  const isRtl = dir === 'rtl';
+  // Face the 3D stack gently toward the hero headline/CTA
+  const baseRotateY = isRtl ? 14 : -14;
+  const baseRotateX = 10;
+
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+
+  const smoothX = useSpring(pointerX, TILT_SPRING);
+  const smoothY = useSpring(pointerY, TILT_SPRING);
+
+  const rotateY = useTransform(smoothX, [-1, 1], [baseRotateY - 9, baseRotateY + 9]);
+  const rotateX = useTransform(smoothY, [-1, 1], [baseRotateX + 7, baseRotateX - 7]);
+
+  // Opposite-direction subtle shift on front/back layers for authentic parallax depth
+  const frontShiftX = useTransform(smoothX, [-1, 1], [-5, 5]);
+  const backShiftX = useTransform(smoothX, [-1, 1], [5, -5]);
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (reduceMotion || !stageRef.current) return;
+    const rect = stageRef.current.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+    pointerX.set(Math.max(-1, Math.min(1, nx)));
+    pointerY.set(Math.max(-1, Math.min(1, ny)));
+  };
+
+  const handlePointerLeave = () => {
+    setStackHovered(false);
+    pointerX.set(0);
+    pointerY.set(0);
+  };
+
+  const expanded = stackHovered || ctaHovered;
+  const effectiveLatency = topProxy?.latencyMs ?? latencyMs;
+  const pulseDuration = effectiveLatency
+    ? Math.max(1.3, Math.min(2.8, effectiveLatency / 120))
+    : 2.0;
+  const activePulseDuration = ctaHovered ? pulseDuration * 0.65 : pulseDuration;
+
+  const layers = [
+    {
+      id: 0 as const,
+      title: t('home.hero.stack.layer1Title'),
+      subtitle: t('home.hero.stack.layer1Sub'),
+      meta: topProxy ? (
+        <span dir="ltr" className="ltr-data block truncate">
+          tg://proxy · {topProxy.port}
+        </span>
+      ) : (
+        t('common.mtproto')
+      ),
+      icon: TelegramPlaneIcon,
+      accent: 'brand' as const,
+      baseY: expanded ? -12 : -4,
+    },
+    {
+      id: 1 as const,
+      title: t('home.hero.stack.layer2Title'),
+      subtitle: t('home.hero.stack.layer2Sub'),
+      meta:
+        topProxy && effectiveLatency !== null ? (
+          <span dir="ltr" className="ltr-data block truncate">
+            {topProxy.server} · {Math.round(effectiveLatency)} ms
+          </span>
+        ) : onlineCount > 0 ? (
+          <span className="block truncate">
+            <span className="num font-semibold">{formatNumber(onlineCount, lang)}</span>{' '}
+            {t('home.hero.panelOnline')}
+          </span>
+        ) : (
+          t('home.hero.liveData')
+        ),
+      icon: ShieldIcon,
+      accent: 'relay' as const,
+      baseY: 0,
+    },
+    {
+      id: 2 as const,
+      title: t('home.hero.stack.layer3Title'),
+      subtitle: t('home.hero.stack.layer3Sub'),
+      meta:
+        onlineCount > 0 ? (
+          <span className="block truncate">
+            <span className="num font-semibold">{formatNumber(onlineCount, lang)}</span>{' '}
+            {t('home.hero.panelOnline')}
+          </span>
+        ) : (
+          t('common.mtproto')
+        ),
+      icon: GlobeIcon,
+      accent: 'network' as const,
+      baseY: expanded ? 12 : 4,
+    },
+  ];
+
+  return (
+    <div
+      ref={stageRef}
+      onPointerEnter={() => setStackHovered(true)}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      className="relative flex h-full w-full items-center justify-center select-none"
+      style={{ perspective: '1200px' }}
+    >
+      {/* Subtle ambient glow behind the middle relay plane */}
+      <div
+        className={cn(
+          'pointer-events-none absolute inset-x-4 inset-y-8 rounded-full blur-3xl transition-opacity duration-500',
+          expanded ? 'opacity-75' : 'opacity-40',
+        )}
+        style={{
+          background:
+            'radial-gradient(circle, color-mix(in srgb, var(--brand) 22%, transparent) 0%, transparent 72%)',
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Soft grounded shadow beneath the whole 3D stack */}
+      <div
+        className={cn(
+          'pointer-events-none absolute inset-x-10 bottom-2 h-6 rounded-full blur-xl transition-all duration-500',
+          expanded ? 'scale-x-105 opacity-60' : 'opacity-40',
+        )}
+        style={{
+          background: 'radial-gradient(ellipse at center, color-mix(in srgb, var(--ink) 28%, transparent) 0%, transparent 75%)',
+        }}
+        aria-hidden="true"
+      />
+
+      {/* 3D Tilted Stack Stage — uses normal flex column so cards NEVER collide */}
+      <motion.div
+        style={{
+          rotateX: reduceMotion ? baseRotateX : rotateX,
+          rotateY: reduceMotion ? baseRotateY : rotateY,
+          transformOrigin: 'center center',
+        }}
+        className="relative flex w-full max-w-[300px] flex-col gap-5 py-2"
+      >
+        {/* Vertical data conduit anchored strictly behind all three cards */}
+        <div
+          className="pointer-events-none absolute inset-y-9 left-1/2 z-0 w-px -translate-x-1/2 overflow-hidden"
+          style={{
+            background:
+              'linear-gradient(to bottom, color-mix(in srgb, var(--brand) 25%, transparent), color-mix(in srgb, var(--brand) 85%, transparent) 50%, color-mix(in srgb, var(--success) 75%, transparent))',
+          }}
+          aria-hidden="true"
+        >
+          {!reduceMotion ? (
+            <>
+              <motion.span
+                className="absolute inset-x-0 -top-6 h-10 bg-gradient-to-b from-transparent via-brand to-transparent"
+                animate={{ y: ['0%', '620%'] }}
+                transition={{
+                  duration: activePulseDuration,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                }}
+              />
+              <motion.span
+                className="absolute inset-x-0 -top-6 h-10 bg-gradient-to-b from-transparent via-success to-transparent"
+                animate={{ y: ['620%', '0%'] }}
+                transition={{
+                  duration: activePulseDuration * 1.15,
+                  delay: activePulseDuration * 0.45,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                }}
+              />
+            </>
+          ) : null}
+        </div>
+
+        {/* Crisp signal beads riding along the conduit */}
+        {!reduceMotion ? (
+          <div
+            className="pointer-events-none absolute inset-y-10 left-1/2 z-[5] w-2 -translate-x-1/2"
+            aria-hidden="true"
+          >
+            <motion.span
+              className="absolute top-0 left-1/2 size-2 -translate-x-1/2 rounded-full bg-brand shadow-[0_0_10px_var(--brand)]"
+              animate={{
+                y: [0, 210],
+                opacity: [0, 1, 1, 0],
+              }}
+              transition={{
+                duration: activePulseDuration,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+            />
+            <motion.span
+              className="absolute top-0 left-1/2 size-2 -translate-x-1/2 rounded-full bg-success shadow-[0_0_10px_var(--success)]"
+              animate={{
+                y: [210, 0],
+                opacity: [0, 1, 1, 0],
+              }}
+              transition={{
+                duration: activePulseDuration * 1.15,
+                delay: activePulseDuration * 0.45,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+            />
+          </div>
+        ) : null}
+
+        {layers.map((layer) => {
+          const Icon = layer.icon;
+          const isActive = activeLayer === layer.id;
+          const parallaxX =
+            reduceMotion || layer.id === 1
+              ? undefined
+              : layer.id === 0
+                ? frontShiftX
+                : backShiftX;
+
+          return (
+            <motion.div
+              key={layer.id}
+              style={{
+                x: parallaxX,
+                zIndex: isActive ? 30 : 20 - layer.id,
+              }}
+              animate={{
+                y: layer.baseY,
+                scale: isActive ? 1.03 : 0.985,
+              }}
+              transition={reduceMotion ? { duration: 0 } : LAYER_SPRING}
+              className="relative"
+            >
+              {/* Layered 3D glass slab backplate for tangible thickness */}
+              <span
+                className={cn(
+                  'pointer-events-none absolute inset-0 rounded-2xl border transition-all duration-300',
+                  isRtl ? '-translate-x-1.5 translate-y-1.5' : 'translate-x-1.5 translate-y-1.5',
+                  layer.accent === 'relay'
+                    ? 'border-brand/30 bg-brand/10 dark:bg-brand/15'
+                    : layer.accent === 'brand'
+                      ? 'border-line-strong/60 bg-surface-3/65 dark:bg-surface-3/50'
+                      : 'border-line/70 bg-surface-3/55 dark:bg-surface-3/40',
+                  isActive && 'border-brand/40',
+                )}
+                aria-hidden="true"
+              />
+
+              <button
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => setActiveLayer(layer.id)}
+                onMouseEnter={() => setActiveLayer(layer.id)}
+                onFocus={() => setActiveLayer(layer.id)}
+                className={cn(
+                  'relative flex w-full items-center gap-3 rounded-2xl border px-4 py-3 text-start backdrop-blur-md transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand',
+                  layer.accent === 'relay'
+                    ? 'border-brand/50 bg-surface/92 shadow-[0_14px_30px_-14px_rgba(34,159,216,0.32)] dark:bg-surface/88'
+                    : layer.accent === 'brand'
+                      ? 'border-line-strong/85 bg-surface/94 shadow-[0_12px_26px_-14px_rgba(16,24,32,0.2)] dark:bg-surface/90 dark:shadow-[0_16px_30px_-14px_rgba(0,0,0,0.55)]'
+                      : 'dot-grid border-line-strong/65 bg-surface-2/92 shadow-[0_12px_24px_-14px_rgba(16,24,32,0.16)] dark:bg-surface-2/88 dark:shadow-[0_16px_28px_-14px_rgba(0,0,0,0.5)]',
+                  isActive && 'border-brand/80 ring-1 ring-brand/25',
+                )}
+              >
+                {/* Top specular glass rim highlight */}
+                <span
+                  className="pointer-events-none absolute inset-x-3 top-0 h-px bg-gradient-to-r from-transparent via-white/80 to-transparent dark:via-white/25"
+                  aria-hidden="true"
+                />
+
+                {/* Icon tile */}
+                <span
+                  className={cn(
+                    'flex size-10 shrink-0 items-center justify-center rounded-xl border transition-colors duration-200',
+                    layer.accent === 'relay'
+                      ? 'border-brand/35 bg-brand-soft text-brand'
+                      : layer.accent === 'brand'
+                        ? 'border-brand/30 bg-brand text-white'
+                        : 'border-line-strong/70 bg-surface text-success',
+                  )}
+                >
+                  <Icon className="size-5" />
+                </span>
+
+                {/* Clean typographic hierarchy (unboxed metadata, tabular numerals) */}
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[13.5px] font-bold leading-snug text-ink">
+                    {layer.title}
+                  </span>
+                  <span className="mt-0.5 block truncate text-[11.5px] leading-snug text-muted">
+                    {layer.subtitle}
+                  </span>
+                  <span
+                    className={cn(
+                      'num mt-1 block truncate text-[11px] leading-snug',
+                      layer.accent === 'relay'
+                        ? 'font-semibold text-brand-ink'
+                        : layer.accent === 'network'
+                          ? 'font-medium text-success'
+                          : 'text-ink-soft',
+                    )}
+                  >
+                    {layer.meta}
+                  </span>
+                </span>
+              </button>
+            </motion.div>
+          );
+        })}
+      </motion.div>
+    </div>
+  );
+}
