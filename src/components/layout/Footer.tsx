@@ -8,7 +8,7 @@ import { LegalModal, type LegalKind } from '../legal/LegalModal';
 import { ArrowUpRightIcon } from '../ui/SketchIcons';
 
 const linkClass =
-  'inline-flex items-center gap-1 whitespace-nowrap text-[12.5px] text-muted transition-colors hover:text-ink';
+  'inline-flex items-center gap-1 whitespace-nowrap py-1 text-[12.5px] text-muted transition-colors hover:text-ink';
 
 export function Footer() {
   const { t } = useI18n();
@@ -18,7 +18,7 @@ export function Footer() {
   return (
     <>
       <footer className="mt-8 border-t border-line">
-        <Container className="py-8">
+        <Container className="pt-8 pb-[calc(2rem+env(safe-area-inset-bottom))]">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
               <div className="flex items-center gap-2">

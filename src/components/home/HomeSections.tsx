@@ -20,7 +20,7 @@ export function HowPreview() {
           description={t('home.how.subtitle')}
         />
 
-        <ol className="mt-9 grid gap-8 sm:grid-cols-3 sm:gap-6">
+        <ol className="mt-8 grid gap-7 sm:mt-9 md:grid-cols-3 md:gap-6">
           {steps.map((step, index) => (
             <li key={step.title} className="space-y-2.5">
               <span className="num font-mono text-xs font-semibold text-brand">

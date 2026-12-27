@@ -69,7 +69,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
           id="mobile-navigation"
           ref={panelRef}
         >
-          <div className="flex h-16 shrink-0 items-center justify-between border-b border-line px-5">
+          <div className="flex h-14 shrink-0 items-center justify-between border-b border-line px-4 pt-[env(safe-area-inset-top)] sm:h-16 sm:px-5">
             <Logo onClick={onClose} />
             <button
               ref={closeRef}
@@ -82,7 +82,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
             </button>
           </div>
 
-          <div className="flex-1 overflow-y-auto px-5 py-6">
+          <div className="flex-1 overflow-y-auto px-4 py-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:px-5">
             <nav aria-label={t('nav.mobile')} className="flex flex-col divide-y divide-line">
               {NAV_ENTRIES.map((entry) => (
                 <a

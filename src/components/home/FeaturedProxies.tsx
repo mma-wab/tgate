@@ -78,7 +78,7 @@ function ProxyRow({ proxy, index }: { proxy: FeaturedProxyRecord; index: number 
         delay: reduceMotion ? 0 : Math.min(index * 0.012, 0.1),
         ease: [0.16, 1, 0.3, 1],
       }}
-      className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 py-3.5 transition-colors duration-150 hover:bg-surface-2/60 sm:flex-nowrap sm:px-5"
+      className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 px-3.5 py-3.5 transition-colors duration-150 hover:bg-surface-2/60 sm:flex-nowrap sm:px-5"
     >
       {/* Index + Server & quiet inline metadata */}
       <div className="flex min-w-0 flex-1 items-center gap-3.5">
@@ -111,12 +111,12 @@ function ProxyRow({ proxy, index }: { proxy: FeaturedProxyRecord; index: number 
       </div>
 
       {/* Latency (unboxed tabular text) + Actions */}
-      <div className="flex w-full shrink-0 items-center justify-between gap-3 sm:w-auto sm:justify-end">
+      <div className="flex w-full shrink-0 flex-wrap items-center justify-between gap-2.5 sm:w-auto sm:flex-nowrap sm:justify-end sm:gap-3">
         <span
           dir="ltr"
           title={t('home.featured.latency')}
           className={cn(
-            'num min-w-[4.5rem] font-mono text-[13px] font-semibold sm:text-end',
+            'num min-w-[4rem] font-mono text-[13px] font-semibold sm:min-w-[4.5rem] sm:text-end',
             fast ? 'text-success' : 'text-muted',
           )}
         >
@@ -125,7 +125,7 @@ function ProxyRow({ proxy, index }: { proxy: FeaturedProxyRecord; index: number 
             : `${formatNumber(Math.round(proxy.latencyMs), lang)} ms`}
         </span>
 
-        <div className="flex flex-1 items-center justify-end gap-2 sm:flex-none">
+        <div className="flex min-w-0 flex-1 items-center justify-end gap-2 sm:flex-none">
           <a
             href={tgLink}
             onClick={handleConnect}
@@ -157,17 +157,17 @@ function ProxyRow({ proxy, index }: { proxy: FeaturedProxyRecord; index: number 
 
 function ProxyRowSkeleton() {
   return (
-    <li className="flex items-center justify-between gap-4 px-5 py-4">
-      <div className="flex items-center gap-3.5">
-        <Skeleton className="h-3.5 w-5 rounded" />
-        <div className="space-y-2">
-          <Skeleton className="h-3.5 w-44 rounded" />
+    <li className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-4 sm:flex-nowrap sm:gap-4 sm:px-5">
+      <div className="flex min-w-0 flex-1 items-center gap-3">
+        <Skeleton className="h-3.5 w-5 shrink-0 rounded" />
+        <div className="min-w-0 flex-1 space-y-2">
+          <Skeleton className="h-3.5 w-36 max-w-full rounded sm:w-44" />
           <Skeleton className="h-3 w-20 rounded" />
         </div>
       </div>
-      <div className="flex items-center gap-3">
+      <div className="flex w-full items-center justify-between gap-3 sm:w-auto sm:justify-end">
         <Skeleton className="h-3.5 w-14 rounded" />
-        <Skeleton className="h-9 w-24 rounded-xl" />
+        <Skeleton className="h-10 w-28 rounded-xl sm:h-9 sm:w-24" />
       </div>
     </li>
   );
@@ -269,9 +269,9 @@ export function FeaturedProxies() {
               ) : null}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex w-full flex-wrap items-center justify-between gap-2 sm:w-auto sm:justify-end">
               <div
-                className="inline-flex items-center rounded-xl bg-surface-2 p-1"
+                className="inline-flex min-w-0 flex-1 items-center rounded-xl bg-surface-2 p-1 sm:flex-none"
                 role="group"
                 aria-label={t('home.featured.title')}
               >
@@ -280,7 +280,7 @@ export function FeaturedProxies() {
                   onClick={() => setFilterMode('all')}
                   aria-pressed={filterMode === 'all'}
                   className={cn(
-                    'h-8 whitespace-nowrap rounded-lg px-3 text-[12.5px] font-medium transition-colors',
+                    'h-9 flex-1 whitespace-nowrap rounded-lg px-2.5 text-[12px] font-medium transition-colors sm:h-8 sm:flex-none sm:px-3 sm:text-[12.5px]',
                     filterMode === 'all'
                       ? 'bg-surface text-ink shadow-sm'
                       : 'text-muted hover:text-ink',
@@ -293,7 +293,7 @@ export function FeaturedProxies() {
                   onClick={() => setFilterMode('fast')}
                   aria-pressed={filterMode === 'fast'}
                   className={cn(
-                    'num h-8 whitespace-nowrap rounded-lg px-3 text-[12.5px] font-medium transition-colors',
+                    'num h-9 flex-1 whitespace-nowrap rounded-lg px-2.5 text-[12px] font-medium transition-colors sm:h-8 sm:flex-none sm:px-3 sm:text-[12.5px]',
                     filterMode === 'fast'
                       ? 'bg-surface text-ink shadow-sm'
                       : 'text-muted hover:text-ink',
@@ -309,7 +309,7 @@ export function FeaturedProxies() {
                 onClick={() => void handleRefresh()}
                 loading={refreshing}
                 iconLeft={<RefreshIcon className="size-3.5" />}
-                className="h-10"
+                className="h-11 shrink-0 sm:h-10"
               >
                 {refreshing ? t('home.featured.refreshing') : t('home.featured.refresh')}
               </Button>

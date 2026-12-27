@@ -38,15 +38,15 @@ export function LegalModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="legal-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
     >
       <div
         className="fixed inset-0 bg-ink/40 backdrop-blur-sm transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
-      <div className="relative z-10 flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-lift">
-        <div className="flex items-center justify-between border-b border-line px-6 py-4">
+      <div className="relative z-10 flex max-h-[88dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-lift">
+        <div className="flex items-center justify-between border-b border-line px-4 py-3.5 sm:px-6 sm:py-4">
           <div className="flex items-center gap-2">
             <ShieldIcon className="size-5 text-brand" />
             <h2 id="legal-modal-title" className="text-base font-bold text-ink">
@@ -57,13 +57,13 @@ export function LegalModal({
             type="button"
             onClick={onClose}
             aria-label={t('common.close')}
-            className="inline-flex size-9 items-center justify-center rounded-xl text-muted transition-colors hover:bg-surface-2 hover:text-ink"
+            className="inline-flex size-10 items-center justify-center rounded-xl text-muted transition-colors hover:bg-surface-2 hover:text-ink sm:size-9"
           >
             <CloseIcon className="size-4" />
           </button>
         </div>
 
-        <div className="flex-1 space-y-6 overflow-y-auto px-6 py-6">
+        <div className="flex-1 space-y-6 overflow-y-auto px-4 py-5 sm:px-6 sm:py-6">
           {sections.map((section, index) => (
             <div key={index} className="space-y-2">
               <h3 className="text-sm font-semibold text-ink">{section.heading}</h3>
@@ -86,11 +86,11 @@ export function LegalModal({
           ))}
         </div>
 
-        <div className="flex justify-end border-t border-line px-6 py-3.5">
+        <div className="flex justify-end border-t border-line px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-6 sm:py-3.5">
           <button
             type="button"
             onClick={onClose}
-            className="h-9 rounded-xl border border-line bg-surface px-4 text-[13px] font-semibold text-ink transition-colors hover:bg-surface-2"
+            className="h-10 rounded-xl border border-line bg-surface px-4 text-[13px] font-semibold text-ink transition-colors hover:bg-surface-2 sm:h-9"
           >
             {t('common.close')}
           </button>

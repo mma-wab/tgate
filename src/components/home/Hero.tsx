@@ -72,7 +72,7 @@ export function Hero({
 
   return (
     <section id="top" className="relative scroll-mt-20">
-      <Container className="grid gap-10 pt-10 pb-12 sm:pt-14 sm:pb-16 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-center lg:gap-12">
+      <Container className="grid gap-9 pt-8 pb-10 sm:gap-10 sm:pt-14 sm:pb-16 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-center lg:gap-12">
         <motion.div {...motionProps} className="min-w-0">
           {/* Unboxed live status line */}
           <p className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-medium text-muted">
@@ -99,19 +99,19 @@ export function Hero({
             )}
           </p>
 
-          <h1 className="mt-4 max-w-xl text-[2.1rem] leading-[1.15] font-extrabold tracking-tight text-ink sm:text-[2.95rem]">
+          <h1 className="mt-4 max-w-xl text-[clamp(1.8rem,7vw,2.95rem)] leading-[1.18] font-extrabold tracking-tight text-ink">
             {t('home.hero.title')}
           </h1>
           <div className="mt-1.5 flex">
-            <SquiggleUnderline className="h-2.5 w-32 text-brand sm:w-44" />
+            <SquiggleUnderline className="h-2.5 w-28 text-brand sm:w-44" />
           </div>
 
-          <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-muted sm:text-[16px]">
+          <p className="mt-4 max-w-lg text-[14.5px] leading-relaxed text-muted sm:mt-5 sm:text-[16px]">
             {t('home.hero.subtitle')}
           </p>
 
           {/* Primary focal action + single aligned info row */}
-          <div className="mt-8 max-w-md">
+          <div className="mt-7 w-full sm:mt-8 sm:max-w-md">
             {topProxy ? (
               <>
                 <a
@@ -130,7 +130,7 @@ export function Hero({
                   </span>
                 </a>
 
-                <div className="mt-3.5 flex items-center justify-between gap-3">
+                <div className="mt-3.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                   <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-[12.5px] text-muted">
                     <span dir="ltr" className="ltr-data truncate text-ink-soft">
                       {topProxy.server}:{topProxy.port}
@@ -147,7 +147,7 @@ export function Hero({
                   <button
                     type="button"
                     onClick={() => void handleCopy()}
-                    className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-medium text-ink-soft transition-colors hover:bg-surface-2 hover:text-ink"
+                    className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-medium text-ink-soft transition-colors hover:bg-surface-2 hover:text-ink sm:h-8"
                     title={t('home.featured.copyLink')}
                     aria-label={`${t('home.featured.copyLink')} — ${topProxy.server}`}
                   >
@@ -198,8 +198,8 @@ export function Hero({
           </div>
         </motion.div>
 
-        {/* Interactive Layered 3D Glass Stack */}
-        <div className="relative mx-auto hidden min-h-[340px] w-full max-w-[340px] items-center justify-center sm:flex lg:min-h-[360px]">
+        {/* Interactive Layered 3D Glass Stack — visible across all devices */}
+        <div className="relative mx-auto flex min-h-[280px] w-full max-w-[340px] items-center justify-center sm:min-h-[340px] lg:min-h-[360px]">
           <HeroGlassStack
             onlineCount={online}
             latencyMs={topProxy?.latencyMs ?? latency}

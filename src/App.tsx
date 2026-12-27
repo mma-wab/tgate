@@ -27,7 +27,7 @@ export default function App() {
             <ProxiesProvider>
               <SkipLink />
               <ScrollToTop />
-              <div className="relative flex min-h-screen flex-col bg-page text-ink">
+              <div className="relative flex min-h-dvh flex-col overflow-x-clip bg-page text-ink">
                 <Header />
                 <ErrorBoundary>
                   <main id="main-content" tabIndex={-1} className="flex-1 outline-none">

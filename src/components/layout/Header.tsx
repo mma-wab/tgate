@@ -25,11 +25,11 @@ export function Header() {
     <>
       <header
         className={cn(
-          'sticky top-0 z-40 border-b bg-page/90 backdrop-blur-md transition-colors duration-200',
+          'sticky top-0 z-40 border-b bg-page/90 pt-[env(safe-area-inset-top)] backdrop-blur-md transition-colors duration-200',
           scrolled ? 'border-line bg-page/95' : 'border-transparent',
         )}
       >
-        <Container className="flex h-16 items-center justify-between gap-6">
+        <Container className="flex h-14 items-center justify-between gap-3 sm:h-16 sm:gap-6">
           <Logo onClick={closeMenu} />
 
           <nav aria-label={t('nav.main')} className="hidden items-center gap-7 md:flex">
