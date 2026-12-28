@@ -1,4 +1,5 @@
 import { cn } from '../../lib/cn';
+import { SantaHat } from '../christmas/HolidayAccents';
 
 /**
  * Hand-drawn gate mark: a wobbly rounded tile with a pencil "T" that doubles as
@@ -54,7 +55,10 @@ export function Logo({ onClick, className }: { onClick?: () => void; className?:
       className={cn('group flex items-center gap-2.5 rounded-xl', className)}
       aria-label="T-Gate"
     >
-      <LogoMark className="size-9 shrink-0 transition-transform duration-300 group-hover:-rotate-3" />
+      <span className="relative inline-flex shrink-0">
+        <LogoMark className="size-9 transition-transform duration-300 group-hover:-rotate-3" />
+        <SantaHat className="absolute -top-2.5 -left-1.5 w-6 -rotate-12 transition-transform duration-300 group-hover:-rotate-6" />
+      </span>
       <span
         dir="ltr"
         className="text-[18px] font-extrabold tracking-tight text-ink"

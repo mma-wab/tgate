@@ -12,6 +12,7 @@ import { useNow } from '../../hooks/useNow';
 import { Skeleton } from '../ui/Feedback';
 import { SquiggleUnderline } from '../ui/Doodles';
 import { CheckIcon, CopyIcon, TelegramPlaneIcon } from '../ui/SketchIcons';
+import { CtaSnowCap, HollySprig } from '../christmas/HolidayAccents';
 import { HeroGlassStack } from './HeroGlassStack';
 
 /**
@@ -71,8 +72,8 @@ export function Hero({
     : null;
 
   return (
-    <section id="top" className="relative scroll-mt-20">
-      <Container className="grid gap-9 pt-8 pb-10 sm:gap-10 sm:pt-14 sm:pb-16 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-center lg:gap-12">
+    <section id="top" className="festive-hero-glow relative scroll-mt-20">
+      <Container className="grid gap-9 pt-10 pb-10 sm:gap-10 sm:pt-16 sm:pb-16 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center lg:gap-10">
         <motion.div {...motionProps} className="min-w-0">
           {/* Unboxed live status line */}
           <p className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-medium text-muted">
@@ -102,8 +103,9 @@ export function Hero({
           <h1 className="mt-4 max-w-xl text-[clamp(1.8rem,7vw,2.95rem)] leading-[1.18] font-extrabold tracking-tight text-ink">
             {t('home.hero.title')}
           </h1>
-          <div className="mt-1.5 flex">
+          <div className="mt-1.5 flex items-center gap-2">
             <SquiggleUnderline className="h-2.5 w-28 text-brand sm:w-44" />
+            <HollySprig className="h-4 w-auto opacity-90 sm:h-[18px]" />
           </div>
 
           <p className="mt-4 max-w-lg text-[14.5px] leading-relaxed text-muted sm:mt-5 sm:text-[16px]">
@@ -114,21 +116,24 @@ export function Hero({
           <div className="mt-7 w-full sm:mt-8 sm:max-w-md">
             {topProxy ? (
               <>
-                <a
-                  href={tgLink}
-                  onClick={handleConnect}
-                  onMouseEnter={() => setCtaHovered(true)}
-                  onMouseLeave={() => setCtaHovered(false)}
-                  onFocus={() => setCtaHovered(true)}
-                  onBlur={() => setCtaHovered(false)}
-                  aria-label={`${t('home.featured.connect')} — ${topProxy.server}`}
-                  className="hero-sketch-cta group flex h-14 w-full items-center justify-center gap-2.5 bg-brand px-6 text-white transition-colors duration-150 hover:bg-brand-strong active:translate-y-px sm:h-15"
-                >
-                  <TelegramPlaneIcon className="size-5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  <span className="text-[16px] font-bold sm:text-[17px]">
-                    {t('home.featured.connect')}
-                  </span>
-                </a>
+                <div className="relative">
+                  <CtaSnowCap className="absolute -top-2 end-4 z-10 w-24 opacity-95 sm:w-28" />
+                  <a
+                    href={tgLink}
+                    onClick={handleConnect}
+                    onMouseEnter={() => setCtaHovered(true)}
+                    onMouseLeave={() => setCtaHovered(false)}
+                    onFocus={() => setCtaHovered(true)}
+                    onBlur={() => setCtaHovered(false)}
+                    aria-label={`${t('home.featured.connect')} — ${topProxy.server}`}
+                    className="hero-sketch-cta group flex h-14 w-full items-center justify-center gap-2.5 bg-brand px-6 text-white transition-colors duration-150 hover:bg-brand-strong active:translate-y-px sm:h-15"
+                  >
+                    <TelegramPlaneIcon className="size-5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    <span className="text-[16px] font-bold sm:text-[17px]">
+                      {t('home.featured.connect')}
+                    </span>
+                  </a>
+                </div>
 
                 <div className="mt-3.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                   <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-[12.5px] text-muted">
@@ -199,7 +204,7 @@ export function Hero({
         </motion.div>
 
         {/* Interactive Layered 3D Glass Stack — visible across all devices */}
-        <div className="relative mx-auto flex min-h-[280px] w-full max-w-[340px] items-center justify-center sm:min-h-[340px] lg:min-h-[360px]">
+        <div className="relative mx-auto flex min-h-[280px] w-full max-w-[380px] items-center justify-center sm:min-h-[340px] sm:max-w-[420px] lg:min-h-[360px] lg:max-w-none">
           <HeroGlassStack
             onlineCount={online}
             latencyMs={topProxy?.latencyMs ?? latency}

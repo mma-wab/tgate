@@ -2,11 +2,12 @@ import { useCallback, useEffect, useState } from 'react';
 import { useI18n } from '../../i18n';
 import { cn } from '../../lib/cn';
 import { Logo } from '../ui/Logo';
-import { LanguageSwitcher, ThemeToggle } from './Controls';
+import { LanguageSwitcher, SnowToggle, ThemeToggle } from './Controls';
 import { MobileMenu } from './MobileMenu';
 import { Container } from '../ui/LayoutPrimitives';
 import { NAV_ENTRIES } from './navigation';
 import { MenuIcon } from '../ui/SketchIcons';
+import { FestiveLights } from '../christmas/FestiveLights';
 
 export function Header() {
   const { t } = useI18n();
@@ -44,8 +45,9 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1">
             <LanguageSwitcher className="hidden min-[420px]:inline-flex" />
+            <SnowToggle className="hidden min-[380px]:inline-flex" />
             <ThemeToggle />
             <button
               type="button"
@@ -59,6 +61,7 @@ export function Header() {
             </button>
           </div>
         </Container>
+        <FestiveLights />
       </header>
 
       <MobileMenu open={menuOpen} onClose={closeMenu} />

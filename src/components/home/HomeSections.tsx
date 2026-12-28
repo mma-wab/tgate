@@ -12,7 +12,7 @@ export function HowPreview() {
   ];
 
   return (
-    <Section id="how-it-works" className="scroll-mt-20 border-t border-line/70 py-10 sm:py-14">
+    <Section id="how-it-works" className="scroll-mt-20 py-10 sm:py-14">
       <Container>
         <SectionHeading eyebrow={t('home.how.eyebrow')} title={t('home.how.title')} />
 

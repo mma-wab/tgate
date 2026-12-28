@@ -73,6 +73,15 @@
   /* Deliberately quiet shadows: the sketch lines carry the style */
   --shadow-card-val: 0 1px 2px rgba(37, 45, 53, 0.035);
   --shadow-lift-val: 0 4px 14px -6px rgba(37, 45, 53, 0.16);
+
+  /* Tasteful seasonal accents (muted editorial Christmas palette) */
+  --festive-pine: #1f6b53;
+  --festive-pine-soft: #e6f2ed;
+  --festive-crimson: #b83c3c;
+  --festive-crimson-soft: #f9ebeb;
+  --festive-gold: #c6962e;
+  --festive-gold-soft: #fbf4e1;
+  --snow-tint: 132, 166, 194;
   color-scheme: light;
 }
 
@@ -102,6 +111,14 @@
 
   --shadow-card-val: 0 1px 2px rgba(0, 0, 0, 0.25);
   --shadow-lift-val: 0 10px 28px -12px rgba(0, 0, 0, 0.6);
+
+  --festive-pine: #4ec59e;
+  --festive-pine-soft: rgba(78, 197, 158, 0.14);
+  --festive-crimson: #e06d65;
+  --festive-crimson-soft: rgba(224, 109, 101, 0.16);
+  --festive-gold: #e6bf64;
+  --festive-gold-soft: rgba(230, 191, 100, 0.14);
+  --snow-tint: 232, 243, 252;
   color-scheme: dark;
 }
 
@@ -426,6 +443,33 @@
   to {
     stroke-dashoffset: -24;
   }
+}
+
+@keyframes bulb-twinkle {
+  0%,
+  100% {
+    opacity: 0.92;
+  }
+  50% {
+    opacity: 0.42;
+  }
+}
+
+.festive-bulb {
+  animation: bulb-twinkle 3.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.dark .festive-bulb-glow {
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+.festive-hero-glow {
+  background:
+    radial-gradient(38% 46% at 80% 18%, color-mix(in srgb, var(--festive-gold) 12%, transparent), transparent 72%),
+    radial-gradient(34% 40% at 18% 12%, color-mix(in srgb, var(--festive-pine) 8%, transparent), transparent 70%),
+    radial-gradient(40% 42% at 14% 78%, color-mix(in srgb, var(--festive-crimson) 6%, transparent), transparent 70%);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -219,7 +219,7 @@ export function FeaturedProxies() {
   };
 
   return (
-    <Section id="proxies" className="scroll-mt-20 border-t border-line/70 pt-10 pb-10 sm:pt-12 sm:pb-12">
+    <Section id="proxies" className="scroll-mt-20 pt-10 pb-10 sm:pt-12 sm:pb-12">
       <Container>
         {/* Clean section heading + unboxed freshness metadata */}
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">

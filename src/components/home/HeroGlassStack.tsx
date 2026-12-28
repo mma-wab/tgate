@@ -5,6 +5,7 @@ import { cn } from '../../lib/cn';
 import { formatNumber } from '../../lib/format';
 import type { FeaturedProxyRecord } from '../../types/top-proxy';
 import { GlobeIcon, ShieldIcon, TelegramPlaneIcon } from '../ui/SketchIcons';
+import { SketchTreeAccent } from '../christmas/HolidayAccents';
 
 interface HeroGlassStackProps {
   onlineCount: number;
@@ -136,18 +137,18 @@ export function HeroGlassStack({
       onPointerEnter={handlePointerEnter}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative flex h-full w-full items-center justify-center px-2 select-none sm:px-0"
+      className="relative flex h-full w-full items-center justify-center gap-2 px-1 select-none sm:gap-3 sm:px-0"
       style={{ perspective: '1200px' }}
     >
       {/* Subtle ambient glow behind the middle relay plane */}
       <div
         className={cn(
           'pointer-events-none absolute inset-x-2 inset-y-4 rounded-full blur-3xl transition-opacity duration-500 sm:inset-x-4 sm:inset-y-8',
-          expanded ? 'opacity-75' : 'opacity-40',
+          expanded ? 'opacity-80' : 'opacity-45',
         )}
         style={{
           background:
-            'radial-gradient(circle, color-mix(in srgb, var(--brand) 22%, transparent) 0%, transparent 72%)',
+            'radial-gradient(circle at 42% 42%, color-mix(in srgb, var(--brand) 22%, transparent) 0%, transparent 62%), radial-gradient(circle at 68% 68%, color-mix(in srgb, var(--festive-gold) 18%, transparent) 0%, transparent 60%)',
         }}
         aria-hidden="true"
       />
@@ -172,7 +173,7 @@ export function HeroGlassStack({
           rotateY: reduceMotion ? baseRotateY : rotateY,
           transformOrigin: 'center center',
         }}
-        className="relative flex w-full max-w-[300px] flex-col gap-3.5 py-2 sm:gap-5"
+        className="relative z-10 flex min-w-0 flex-1 max-w-[292px] flex-col gap-3.5 py-2 sm:gap-5"
       >
         {/* Vertical data conduit anchored strictly behind all three cards */}
         <div
@@ -347,6 +348,15 @@ export function HeroGlassStack({
           );
         })}
       </motion.div>
+
+      {/* Hand-drawn evergreen Christmas tree standing clearly beside the 3D stack */}
+      <SketchTreeAccent
+        className={cn(
+          'relative z-10 mb-1 w-[62px] shrink-0 self-end opacity-95 transition-transform duration-500 sm:mb-3 sm:w-[86px] lg:w-[94px]',
+          isRtl ? '-rotate-2' : 'rotate-2',
+          expanded && 'scale-[1.05]',
+        )}
+      />
     </div>
   );
 }

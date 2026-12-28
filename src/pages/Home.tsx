@@ -8,6 +8,7 @@ import { usePageMeta } from '../hooks/usePageMeta';
 import { Hero } from '../components/home/Hero';
 import { FeaturedProxies } from '../components/home/FeaturedProxies';
 import { HowPreview, FaqPreview } from '../components/home/HomeSections';
+import { WinterStarDivider } from '../components/christmas/HolidayAccents';
 
 export default function Home() {
   const { t } = useI18n();
@@ -65,7 +66,9 @@ export default function Home() {
   return (
     <>
       <Hero stats={stats} loading={loading} topProxy={topDataset?.proxies[0] ?? null} />
+      <WinterStarDivider className="py-1" />
       <FeaturedProxies />
+      <WinterStarDivider className="py-1" />
       <HowPreview />
       <FaqPreview />
     </>

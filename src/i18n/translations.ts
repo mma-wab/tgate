@@ -26,6 +26,10 @@ const ar = {
   'theme.light': 'الوضع الفاتح',
   'theme.toggleToDark': 'التبديل إلى الوضع الداكن',
   'theme.toggleToLight': 'التبديل إلى الوضع الفاتح',
+  'christmas.snowLabel': 'تأثير الثلج',
+  'christmas.snowOn': 'إيقاف تساقط الثلج',
+  'christmas.snowOff': 'تشغيل تساقط الثلج',
+  'christmas.greeting': 'أعياد ميلاد سعيدة وعام جديد مليء بالخير',
 
   'common.connect': 'الاتصال بتلغرام',
   'common.connectShort': 'اتصال',
@@ -599,6 +603,10 @@ const en: Dictionary = {
   'theme.light': 'Light mode',
   'theme.toggleToDark': 'Switch to dark mode',
   'theme.toggleToLight': 'Switch to light mode',
+  'christmas.snowLabel': 'Snowfall effect',
+  'christmas.snowOn': 'Turn snowfall off',
+  'christmas.snowOff': 'Turn snowfall on',
+  'christmas.greeting': 'Season’s greetings & Happy New Year',
 
   'common.connect': 'Connect to Telegram',
   'common.connectShort': 'Connect',

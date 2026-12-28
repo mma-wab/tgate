@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useI18n } from '../../i18n';
 import { Logo } from '../ui/Logo';
-import { LanguageSwitcher, ThemeToggle } from './Controls';
+import { LanguageSwitcher, SnowToggle, ThemeToggle } from './Controls';
 import { NAV_ENTRIES } from './navigation';
 import { ArrowUpRightIcon, CloseIcon } from '../ui/SketchIcons';
 
@@ -99,6 +99,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
 
             <div className="mt-6 flex items-center gap-2 border-t border-line pt-6">
               <LanguageSwitcher className="flex-1 justify-center border border-line bg-surface" />
+              <SnowToggle className="border border-line bg-surface" />
               <ThemeToggle className="border border-line bg-surface" />
             </div>
           </div>

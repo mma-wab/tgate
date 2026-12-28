@@ -6,6 +6,7 @@ import { Container } from '../ui/LayoutPrimitives';
 import { GithubIcon } from '../ui/icons';
 import { LegalModal, type LegalKind } from '../legal/LegalModal';
 import { ArrowUpRightIcon } from '../ui/SketchIcons';
+import { HollySprig } from '../christmas/HolidayAccents';
 
 const linkClass =
   'inline-flex items-center gap-1 whitespace-nowrap py-1 text-[12.5px] text-muted transition-colors hover:text-ink';
@@ -33,6 +34,11 @@ export function Footer() {
               </div>
               <span className="text-line-strong" aria-hidden="true">·</span>
               <span className="text-[12px] text-muted">© {year} Mohammed Majid</span>
+              <span className="text-line-strong" aria-hidden="true">·</span>
+              <span className="inline-flex items-center gap-1.5 text-[12px] text-muted">
+                <HollySprig className="h-3.5 w-auto" />
+                <span>{t('christmas.greeting')}</span>
+              </span>
             </div>
 
             <nav
