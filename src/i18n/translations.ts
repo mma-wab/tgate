@@ -499,6 +499,7 @@ const ar = {
   'footer.tagline': 'اكتشف، تحقق، واتصل — بشفافية.',
   'footer.rights': 'مفتوح المصدر برخصة MIT.',
   'footer.gitHub': 'GitHub',
+  'footer.follow': 'تواصل',
 
   'legal.privacy.title': 'سياسة الخصوصية',
   'legal.privacy.updated': 'آخر تحديث: 17 نوفمبر 2026',
@@ -1077,6 +1078,7 @@ const en: Dictionary = {
   'footer.tagline': 'Discover, check, connect — transparently.',
   'footer.rights': 'Open source under the MIT license.',
   'footer.gitHub': 'GitHub',
+  'footer.follow': 'Connect',
 
   'legal.privacy.title': 'Privacy Policy',
   'legal.privacy.updated': 'Last updated: November 17, 2026',

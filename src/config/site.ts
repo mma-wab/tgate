@@ -19,6 +19,8 @@ export const siteConfig = {
   telegramUrl: 'https://telegram.org/',
   telegramFaqUrl: 'https://telegram.org/faq',
   telegramProxyFaqUrl: 'https://telegram.org/faq#q-what-are-proxies',
+  facebookUrl: 'https://www.facebook.com/MohammedM.Alemara/',
+  instagramUrl: 'https://www.instagram.com/mohammedemr/',
   issuesUrl: rawRepoUrl ? `${trimTrailingSlash(rawRepoUrl)}/issues/new/choose` : '',
 } as const;
 

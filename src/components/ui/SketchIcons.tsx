@@ -211,3 +211,30 @@ export function AlertIcon({ className }: SketchIconProps) {
     </Icon>
   );
 }
+
+export function FacebookIcon({ className }: SketchIconProps) {
+  return (
+    <Icon className={className}>
+      <path
+        d="M17.2 3.6h-2.5c-2.6 0-4.2 1.7-4.2 4.4v2.6H7.4v3.4h3.1v6.4h3.5V14h3l.5-3.4h-3.5V8.3c0-.9.4-1.4 1.4-1.4h1.8V3.6Z"
+        {...strokeProps}
+      />
+    </Icon>
+  );
+}
+
+export function InstagramIcon({ className }: SketchIconProps) {
+  return (
+    <Icon className={className}>
+      <path
+        d="M7.6 3.5c2.9-.2 5.9-.2 8.8 0 2.3.1 4 1.8 4.1 4.1.2 2.9.2 5.9 0 8.8-.1 2.3-1.8 4-4.1 4.1-2.9.2-5.9.2-8.8 0-2.3-.1-4-1.8-4.1-4.1-.2-2.9-.2-5.9 0-8.8.1-2.3 1.8-4 4.1-4.1Z"
+        {...strokeProps}
+      />
+      <path
+        d="M12 8.1a3.9 3.9 0 1 1-.1 7.8 3.9 3.9 0 0 1 .1-7.8Z"
+        {...strokeProps}
+      />
+      <path d="M17.1 7v.1" {...strokeProps} strokeWidth={2.1} />
+    </Icon>
+  );
+}
