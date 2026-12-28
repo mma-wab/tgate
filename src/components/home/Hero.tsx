@@ -5,10 +5,8 @@ import type { DirectoryStats } from '../../types/proxy';
 import type { FeaturedProxyRecord } from '../../types/top-proxy';
 import { buildFeaturedTelegramLink, buildFeaturedTelegramTgLink } from '../../lib/top-proxies';
 import { openTelegramLink } from '../../lib/open-telegram';
-import { formatLatency, formatNumber, formatRelative } from '../../lib/format';
 import { Container } from '../ui/LayoutPrimitives';
 import { useCopy } from '../../hooks/useCopy';
-import { useNow } from '../../hooks/useNow';
 import { Skeleton } from '../ui/Feedback';
 import { SquiggleUnderline } from '../ui/Doodles';
 import { CheckIcon, CopyIcon, TelegramPlaneIcon } from '../ui/SketchIcons';
@@ -28,9 +26,8 @@ export function Hero({
   loading: boolean;
   topProxy?: FeaturedProxyRecord | null;
 }) {
-  const { t, lang } = useI18n();
+  const { t } = useI18n();
   const copy = useCopy();
-  const now = useNow();
   const reduceMotion = useReducedMotion();
   const [copiedFastest, setCopiedFastest] = useState(false);
   const [handoffFailed, setHandoffFailed] = useState(false);
@@ -67,53 +64,25 @@ export function Hero({
 
   const online = stats.online;
   const latency = stats.averageLatencyMs;
-  const lastChecked = topProxy?.verifiedAt
-    ? formatRelative(topProxy.verifiedAt, lang, now)
-    : null;
 
   return (
     <section id="top" className="festive-hero-glow relative scroll-mt-20">
-      <Container className="grid gap-9 pt-10 pb-10 sm:gap-10 sm:pt-16 sm:pb-16 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center lg:gap-10">
+      <Container className="grid gap-10 pt-9 pb-11 sm:gap-12 sm:pt-14 sm:pb-14 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center lg:gap-12 lg:py-16">
         <motion.div {...motionProps} className="min-w-0">
-          {/* Unboxed live status line */}
-          <p className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-medium text-muted">
-            {online > 0 ? (
-              <span className="size-2 shrink-0 rounded-full bg-success" aria-hidden="true" />
-            ) : null}
-            {loading ? (
-              <span>{t('common.loading')}</span>
-            ) : online > 0 ? (
-              <span>
-                <strong className="num font-semibold text-ink">
-                  {formatNumber(online, lang)}
-                </strong>{' '}
-                {t('home.hero.panelOnline')}
-                {latency !== null ? (
-                  <>
-                    <span className="mx-1.5 text-line-strong" aria-hidden="true">·</span>
-                    <span className="num font-mono text-ink-soft">{formatLatency(latency, lang)}</span>
-                  </>
-                ) : null}
-              </span>
-            ) : (
-              <span>{t('home.hero.liveData')}</span>
-            )}
-          </p>
-
-          <h1 className="mt-4 max-w-xl text-[clamp(1.8rem,7vw,2.95rem)] leading-[1.18] font-extrabold tracking-tight text-ink">
+          <h1 className="max-w-xl text-[clamp(1.85rem,6.8vw,3rem)] leading-[1.18] font-extrabold tracking-tight text-ink">
             {t('home.hero.title')}
           </h1>
-          <div className="mt-1.5 flex items-center gap-2">
-            <SquiggleUnderline className="h-2.5 w-28 text-brand sm:w-44" />
+          <div className="mt-2 flex items-center gap-2.5">
+            <SquiggleUnderline className="h-2.5 w-32 text-brand sm:w-44" />
             <HollySprig className="h-4 w-auto opacity-90 sm:h-[18px]" />
           </div>
 
-          <p className="mt-4 max-w-lg text-[14.5px] leading-relaxed text-muted sm:mt-5 sm:text-[16px]">
+          <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted sm:text-[16px]">
             {t('home.hero.subtitle')}
           </p>
 
-          {/* Primary focal action + single aligned info row */}
-          <div className="mt-7 w-full sm:mt-8 sm:max-w-md">
+          {/* Primary focal action + right-aligned (start) secondary copy link button */}
+          <div className="mt-7 w-full sm:mt-8 sm:max-w-[26rem]">
             {topProxy ? (
               <>
                 <div className="relative">
@@ -135,31 +104,18 @@ export function Hero({
                   </a>
                 </div>
 
-                <div className="mt-3.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-                  <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-[12.5px] text-muted">
-                    <span dir="ltr" className="ltr-data truncate text-ink-soft">
-                      {topProxy.server}:{topProxy.port}
-                    </span>
-                    {topProxy.latencyMs !== null ? (
-                      <>
-                        <span className="text-line-strong" aria-hidden="true">·</span>
-                        <span dir="ltr" className="num font-mono font-medium text-success">
-                          {Math.round(topProxy.latencyMs)} ms
-                        </span>
-                      </>
-                    ) : null}
-                  </div>
+                <div className="mt-3.5 flex justify-start">
                   <button
                     type="button"
                     onClick={() => void handleCopy()}
-                    className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-medium text-ink-soft transition-colors hover:bg-surface-2 hover:text-ink sm:h-8"
+                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 text-[13.5px] font-medium text-ink-soft shadow-card transition-colors duration-150 hover:border-line-strong hover:bg-surface-2 hover:text-ink sm:h-10 sm:w-auto sm:justify-start"
                     title={t('home.featured.copyLink')}
                     aria-label={`${t('home.featured.copyLink')} — ${topProxy.server}`}
                   >
                     {copiedFastest ? (
-                      <CheckIcon className="size-3.5 text-success" />
+                      <CheckIcon className="size-4 text-success" />
                     ) : (
-                      <CopyIcon className="size-3.5" />
+                      <CopyIcon className="size-4" />
                     )}
                     <span className="whitespace-nowrap">
                       {copiedFastest ? t('common.copied') : t('home.featured.copyLink')}
@@ -167,14 +123,8 @@ export function Hero({
                   </button>
                 </div>
 
-                {lastChecked ? (
-                  <p className="mt-1.5 text-[12px] text-muted">
-                    {t('home.featured.lastVerified')}: {lastChecked}
-                  </p>
-                ) : null}
-
                 {handoffFailed ? (
-                  <p className="mt-2 text-[12.5px] leading-relaxed text-muted">
+                  <p className="mt-3 text-[12.5px] leading-relaxed text-muted">
                     {t('home.handoff.failed')}{' '}
                     <a
                       href={link}

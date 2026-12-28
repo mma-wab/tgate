@@ -299,7 +299,10 @@ export function FeaturedProxies() {
                       : 'text-muted hover:text-ink',
                   )}
                 >
-                  &lt; 200 ms ({fastCount})
+                  <span dir="ltr" className="inline-block">
+                    &lt; 200 ms
+                  </span>{' '}
+                  ({fastCount})
                 </button>
               </div>
 
