@@ -466,10 +466,22 @@
 }
 
 .festive-hero-glow {
+  position: relative;
+  isolation: isolate;
+}
+
+.festive-hero-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background:
-    radial-gradient(38% 46% at 80% 18%, color-mix(in srgb, var(--festive-gold) 12%, transparent), transparent 72%),
-    radial-gradient(34% 40% at 18% 12%, color-mix(in srgb, var(--festive-pine) 8%, transparent), transparent 70%),
-    radial-gradient(40% 42% at 14% 78%, color-mix(in srgb, var(--festive-crimson) 6%, transparent), transparent 70%);
+    radial-gradient(36% 42% at 78% 22%, color-mix(in srgb, var(--festive-gold) 11%, transparent), transparent 68%),
+    radial-gradient(32% 38% at 18% 18%, color-mix(in srgb, var(--festive-pine) 8%, transparent), transparent 66%),
+    radial-gradient(30% 34% at 16% 58%, color-mix(in srgb, var(--festive-crimson) 5%, transparent), transparent 64%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 96%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 96%);
 }
 
 @media (prefers-reduced-motion: reduce) {
