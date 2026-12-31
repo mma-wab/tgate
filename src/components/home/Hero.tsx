@@ -62,14 +62,13 @@ export function Hero({
         transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] as const },
       };
 
-  const online = stats.online;
   const latency = stats.averageLatencyMs;
 
   return (
     <section id="top" className="festive-hero-glow relative scroll-mt-20">
-      <Container className="grid gap-10 pt-9 pb-11 sm:gap-12 sm:pt-14 sm:pb-14 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center lg:gap-12 lg:py-16">
-        <motion.div {...motionProps} className="min-w-0">
-          <h1 className="max-w-xl text-[clamp(1.85rem,6.8vw,3rem)] leading-[1.18] font-extrabold tracking-tight text-ink">
+      <Container className="grid gap-10 pt-10 pb-12 sm:gap-12 sm:pt-14 sm:pb-16 lg:grid-cols-[minmax(0,1fr)_350px] lg:items-center lg:gap-14 lg:py-20">
+        <motion.div {...motionProps} className="flex min-w-0 flex-col items-start">
+          <h1 className="max-w-xl text-[clamp(1.85rem,6.6vw,3rem)] leading-[1.18] font-extrabold tracking-tight text-ink">
             {t('home.hero.title')}
           </h1>
           <div className="mt-2 flex items-center gap-2.5">
@@ -77,11 +76,11 @@ export function Hero({
             <HollySprig className="h-4 w-auto opacity-90 sm:h-[18px]" />
           </div>
 
-          <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted sm:text-[16px]">
+          <p className="mt-5 max-w-[35rem] text-[15px] leading-relaxed text-muted sm:text-[16px]">
             {t('home.hero.subtitle')}
           </p>
 
-          {/* Primary focal action + right-aligned (start) secondary copy link button */}
+          {/* Primary focal action + start-aligned secondary copy link button */}
           <div className="mt-7 w-full sm:mt-8 sm:max-w-[26rem]">
             {topProxy ? (
               <>
@@ -153,10 +152,9 @@ export function Hero({
           </div>
         </motion.div>
 
-        {/* Interactive Layered 3D Glass Stack — visible across all devices */}
-        <div className="relative mx-auto flex min-h-[280px] w-full max-w-[380px] items-center justify-center sm:min-h-[340px] sm:max-w-[420px] lg:min-h-[360px] lg:max-w-none">
+        {/* Interactive Layered 3D Glass Stack — centered and balanced across all devices */}
+        <div className="relative mx-auto flex min-h-[240px] w-full max-w-[330px] items-center justify-center sm:min-h-[270px] sm:max-w-[350px] lg:min-h-[290px] lg:max-w-none">
           <HeroGlassStack
-            onlineCount={online}
             latencyMs={topProxy?.latencyMs ?? latency}
             topProxy={topProxy}
             ctaHovered={ctaHovered}
