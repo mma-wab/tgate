@@ -131,9 +131,9 @@ function ProxyRow({ proxy, index }: { proxy: FeaturedProxyRecord; index: number 
             onClick={handleConnect}
             aria-label={`${t('home.featured.connect')} — ${proxy.server}`}
             title={t('home.featured.connectHint')}
-            className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-brand-soft px-4 text-[13px] font-semibold text-brand-ink transition-colors duration-150 hover:bg-brand hover:text-white sm:h-9 sm:flex-none sm:px-3.5"
+            className="group inline-flex h-10 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-[1rem_0.82rem_1.05rem_0.88rem/0.88rem_1.05rem_0.82rem_1rem] border border-brand-strong bg-brand px-4 text-[13px] font-bold text-white shadow-[0_6px_16px_-8px_color-mix(in_srgb,var(--brand)_55%,transparent)] transition-all duration-150 hover:bg-brand-strong active:translate-y-px sm:h-9 sm:flex-none sm:px-4"
           >
-            <TelegramPlaneIcon className="size-4" />
+            <TelegramPlaneIcon className="size-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             <span>{t('home.featured.connect')}</span>
           </a>
           <button
