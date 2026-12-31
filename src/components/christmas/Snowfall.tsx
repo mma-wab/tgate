@@ -17,34 +17,39 @@ interface Flake {
   rotSpeed: number;
 }
 
-function drawCrystal(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  radius: number,
-  rotation: number,
-) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(rotation);
-  ctx.beginPath();
+function createCrystalSprite(rgb: string, dpr: number): HTMLCanvasElement {
+  const size = 24;
+  const off = document.createElement('canvas');
+  off.width = Math.ceil(size * dpr);
+  off.height = Math.ceil(size * dpr);
+  const octx = off.getContext('2d');
+  if (!octx) return off;
+
+  octx.scale(dpr, dpr);
+  octx.strokeStyle = `rgb(${rgb})`;
+  octx.lineWidth = 1.15;
+  octx.lineCap = 'round';
+  const cx = size / 2;
+  const cy = size / 2;
+  const radius = 8.5;
+
+  octx.beginPath();
   for (let i = 0; i < 6; i++) {
     const angle = (Math.PI / 3) * i;
     const cos = Math.cos(angle);
     const sin = Math.sin(angle);
-    ctx.moveTo(0, 0);
-    ctx.lineTo(cos * radius, sin * radius);
-    // Tiny delicate branch ticks near the tip
-    const bx = cos * radius * 0.62;
-    const by = sin * radius * 0.62;
+    octx.moveTo(cx, cy);
+    octx.lineTo(cx + cos * radius, cy + sin * radius);
+    const bx = cx + cos * radius * 0.62;
+    const by = cy + sin * radius * 0.62;
     const tick = radius * 0.3;
-    ctx.moveTo(bx, by);
-    ctx.lineTo(bx + Math.cos(angle + 0.58) * tick, by + Math.sin(angle + 0.58) * tick);
-    ctx.moveTo(bx, by);
-    ctx.lineTo(bx + Math.cos(angle - 0.58) * tick, by + Math.sin(angle - 0.58) * tick);
+    octx.moveTo(bx, by);
+    octx.lineTo(bx + Math.cos(angle + 0.58) * tick, by + Math.sin(angle + 0.58) * tick);
+    octx.moveTo(bx, by);
+    octx.lineTo(bx + Math.cos(angle - 0.58) * tick, by + Math.sin(angle - 0.58) * tick);
   }
-  ctx.stroke();
-  ctx.restore();
+  octx.stroke();
+  return off;
 }
 
 function createFlake(width: number, height: number, randomY: boolean): Flake {
@@ -67,7 +72,8 @@ function createFlake(width: number, height: number, randomY: boolean): Flake {
 
 /**
  * Calm, retina-crisp canvas snowfall adapted for both warm-paper light mode
- * and midnight-slate dark mode. Respects reduced-motion and hidden tabs.
+ * and midnight-slate dark mode. Pre-renders crystal sprites for zero-jank
+ * mobile/tablet compositing and ignores small mobile URL-bar height jitter.
  */
 export function Snowfall() {
   const { snowEnabled } = useFestive();
@@ -83,7 +89,7 @@ export function Snowfall() {
     if (!snowEnabled) return undefined;
     const canvas = canvasRef.current;
     if (!canvas) return undefined;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return undefined;
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -92,18 +98,28 @@ export function Snowfall() {
     let width = window.innerWidth;
     let height = window.innerHeight;
     let lastWidth = width;
+    let lastHeight = height;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let flakes: Flake[] = [];
     let rafId = 0;
     let lastTime = performance.now();
     let paused = document.hidden || reducedMotion;
 
-    const flakeCount = () => (width < 640 ? 22 : width < 1024 ? 32 : 42);
+    let lightSprite = createCrystalSprite('128, 166, 198', dpr);
+    let darkSprite = createCrystalSprite('230, 242, 252', dpr);
 
-    const resize = () => {
+    const flakeCount = () => (width < 640 ? 20 : width < 1024 ? 30 : 40);
+
+    const resize = (force = false) => {
       const nextWidth = window.innerWidth;
       const nextHeight = window.innerHeight;
       const widthChanged = Math.abs(nextWidth - lastWidth) > 2;
+      const heightChangedSignificantly = Math.abs(nextHeight - lastHeight) > 120;
+
+      // Ignore tiny mobile browser address-bar height shifts so canvas never flashes mid-scroll
+      if (!force && !widthChanged && !heightChangedSignificantly) {
+        return;
+      }
 
       if (widthChanged && lastWidth > 0 && flakes.length > 0) {
         const scaleX = nextWidth / lastWidth;
@@ -112,10 +128,17 @@ export function Snowfall() {
         }
       }
 
+      const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (nextDpr !== dpr) {
+        dpr = nextDpr;
+        lightSprite = createCrystalSprite('128, 166, 198', dpr);
+        darkSprite = createCrystalSprite('230, 242, 252', dpr);
+      }
+
       width = nextWidth;
       height = nextHeight;
       lastWidth = nextWidth;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      lastHeight = nextHeight;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
@@ -146,15 +169,14 @@ export function Snowfall() {
       }
     };
 
-    const onVisibility = () => {
-      syncPausedState();
-    };
+    const onVisibility = () => syncPausedState();
+    const onResize = () => resize(false);
 
     const onMotionChange = (event: MediaQueryListEvent) => {
       reducedMotion = event.matches;
       syncPausedState();
       if (!reducedMotion) {
-        resize();
+        resize(true);
       }
     };
 
@@ -162,16 +184,16 @@ export function Snowfall() {
       rafId = window.requestAnimationFrame(draw);
       if (paused) return;
 
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      const dt = Math.min((now - lastTime) / 1000, 0.04);
       lastTime = now;
       const t = now * 0.001;
 
       ctx.clearRect(0, 0, width, height);
 
-      // Soft frosty blue-gray on warm paper light mode; crisp ice-white on dark mode
-      const rgb = themeRef.current === 'dark' ? '230, 242, 252' : '128, 166, 198';
-      ctx.lineWidth = 1;
-      ctx.lineCap = 'round';
+      const isDark = themeRef.current === 'dark';
+      const rgb = isDark ? '230, 242, 252' : '128, 166, 198';
+      const sprite = isDark ? darkSprite : lightSprite;
+      ctx.fillStyle = `rgb(${rgb})`;
 
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i]!;
@@ -186,28 +208,32 @@ export function Snowfall() {
         if (f.x < -14) f.x = width + 12;
         if (f.x > width + 14) f.x = -12;
 
-        const alpha = themeRef.current === 'dark' ? f.alpha : f.alpha * 0.85;
+        ctx.globalAlpha = isDark ? f.alpha : f.alpha * 0.85;
         if (f.crystal) {
-          ctx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
-          drawCrystal(ctx, f.x, f.y, f.r, f.rot);
+          const drawSize = f.r * 2.8;
+          ctx.save();
+          ctx.translate(f.x, f.y);
+          ctx.rotate(f.rot);
+          ctx.drawImage(sprite, -drawSize / 2, -drawSize / 2, drawSize, drawSize);
+          ctx.restore();
         } else {
-          ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
           ctx.beginPath();
           ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
           ctx.fill();
         }
       }
+      ctx.globalAlpha = 1;
     };
 
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
+    resize(true);
+    window.addEventListener('resize', onResize, { passive: true });
     document.addEventListener('visibilitychange', onVisibility);
     motionQuery.addEventListener('change', onMotionChange);
     rafId = window.requestAnimationFrame(draw);
 
     return () => {
       window.cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVisibility);
       motionQuery.removeEventListener('change', onMotionChange);
     };
@@ -219,7 +245,7 @@ export function Snowfall() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-30 select-none"
+      className="pointer-events-none fixed inset-0 z-30 select-none [transform:translate3d(0,0,0)]"
     />
   );
 }

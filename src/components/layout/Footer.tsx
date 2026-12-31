@@ -12,7 +12,7 @@ const linkClass =
   'inline-flex items-center gap-1 whitespace-nowrap py-1 text-[13px] text-ink-soft transition-colors hover:text-brand';
 
 const stampBaseClass =
-  'inline-flex size-9 items-center justify-center rounded-[54%_46%_52%_48%/47%_55%_45%_53%] border border-line-strong/80 bg-surface text-ink-soft shadow-card transition-all duration-150 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand';
+  'inline-flex size-9 items-center justify-center rounded-[54%_46%_52%_48%/47%_55%_45%_53%] border border-line-strong/80 bg-surface text-ink-soft shadow-card transition-[transform,border-color,background-color,color] duration-150 hover:-translate-y-0.5 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand';
 
 export function Footer() {
   const { t } = useI18n();

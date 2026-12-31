@@ -90,22 +90,12 @@ export function HeroGlassStack({
             }}
           />
 
-          {/* Travelling optical pulses aligned strictly on the same vertical center */}
+          {/* Travelling optical pulses aligned strictly on the same vertical center (pure GPU CSS keyframes) */}
           {!reduceMotion ? (
             <>
-              <motion.div
-                className="pointer-events-none absolute inset-0 will-change-transform"
-                initial={{ y: '0%', opacity: 0 }}
-                animate={{
-                  y: ['0%', '100%'],
-                  opacity: [0, 1, 1, 0],
-                }}
-                transition={{
-                  duration: pulseDuration,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                  times: [0, 0.14, 0.86, 1],
-                }}
+              <div
+                className="hero-pulse-down pointer-events-none absolute inset-0"
+                style={{ animationDuration: `${pulseDuration}s` }}
               >
                 <span
                   className={cn(
@@ -115,21 +105,13 @@ export function HeroGlassStack({
                       : 'shadow-[0_0_10px_2px_color-mix(in_srgb,var(--brand)_65%,transparent)]',
                   )}
                 />
-              </motion.div>
+              </div>
 
-              <motion.div
-                className="pointer-events-none absolute inset-0 will-change-transform"
-                initial={{ y: '0%', opacity: 0 }}
-                animate={{
-                  y: ['0%', '-100%'],
-                  opacity: [0, 0.9, 0.9, 0],
-                }}
-                transition={{
-                  duration: pulseDuration * 1.18,
-                  delay: pulseDuration * 0.5,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                  times: [0, 0.14, 0.86, 1],
+              <div
+                className="hero-pulse-up pointer-events-none absolute inset-0"
+                style={{
+                  animationDuration: `${(pulseDuration * 1.18).toFixed(2)}s`,
+                  animationDelay: `${(pulseDuration * 0.5).toFixed(2)}s`,
                 }}
               >
                 <span
@@ -140,7 +122,7 @@ export function HeroGlassStack({
                       : 'shadow-[0_0_8px_1.5px_color-mix(in_srgb,var(--success)_60%,transparent)]',
                   )}
                 />
-              </motion.div>
+              </div>
             </>
           ) : null}
         </div>
@@ -160,39 +142,34 @@ export function HeroGlassStack({
                 if (e.pointerType === 'mouse') setActiveNode(node.id);
               }}
               onFocus={() => setActiveNode(node.id)}
-              className="group relative z-10 grid grid-cols-[72px_minmax(0,1fr)] items-center gap-4 rounded-2xl pe-3 text-start transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand sm:gap-5"
+              className="group relative z-10 grid grid-cols-[72px_minmax(0,1fr)] items-center gap-4 rounded-2xl pe-3 text-start transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand active:scale-[0.985] sm:gap-5"
             >
               {/* Fixed 72px medallion slot — prevents any layout shift on hover/focus */}
               <span className="relative flex size-[72px] shrink-0 items-center justify-center">
-                {/* Ambient glow anchored precisely behind the center gateway node */}
+                {/* Soft ambient radial glow — pure gradient with zero GPU blur-filter cost */}
                 {isGate ? (
                   <span
                     aria-hidden="true"
                     className={cn(
-                      'pointer-events-none absolute -inset-12 rounded-full blur-3xl transition-opacity duration-500 sm:-inset-14',
-                      isHighlighted || isActive ? 'opacity-75' : 'opacity-45',
+                      'pointer-events-none absolute -inset-16 rounded-full transition-opacity duration-500 sm:-inset-20',
+                      isHighlighted || isActive ? 'opacity-90' : 'opacity-60',
                     )}
                     style={{
                       background:
-                        'radial-gradient(circle, color-mix(in srgb, var(--brand) 26%, transparent) 0%, color-mix(in srgb, var(--festive-gold) 12%, transparent) 44%, transparent 72%)',
+                        'radial-gradient(circle, color-mix(in srgb, var(--brand) 24%, transparent) 0%, color-mix(in srgb, var(--festive-gold) 10%, transparent) 38%, transparent 68%)',
                     }}
                   />
                 ) : null}
 
-                {/* Slowly orbiting dashed halo around the T-Gate hub */}
+                {/* Slowly orbiting dashed halo around the T-Gate hub (pure CSS spin, dead-center on iOS/Android) */}
                 {isGate ? (
-                  <motion.svg
+                  <svg
                     viewBox="0 0 80 80"
                     fill="none"
                     aria-hidden="true"
-                    animate={reduceMotion ? undefined : { rotate: 360 }}
-                    transition={
-                      reduceMotion
-                        ? undefined
-                        : { duration: 30, repeat: Infinity, ease: 'linear' }
-                    }
                     className={cn(
-                      'pointer-events-none absolute inset-0 size-full will-change-transform text-brand/55 transition-opacity duration-300',
+                      'pointer-events-none absolute inset-0 size-full text-brand/55 transition-opacity duration-300',
+                      !reduceMotion && 'hero-orbit-ring',
                       isActive || ctaHovered ? 'opacity-95' : 'opacity-50',
                     )}
                   >
@@ -205,17 +182,17 @@ export function HeroGlassStack({
                       strokeDasharray="4 6"
                       strokeLinecap="round"
                     />
-                  </motion.svg>
+                  </svg>
                 ) : null}
 
-                {/* Circular glass medallion (scales independently of text & spine) */}
+                {/* Circular medallion (scales independently of text & spine) */}
                 <motion.span
                   animate={
                     reduceMotion ? undefined : { scale: isActive ? 1.07 : 1 }
                   }
                   transition={reduceMotion ? { duration: 0 } : NODE_SPRING}
                   className={cn(
-                    'relative flex items-center justify-center rounded-full border backdrop-blur-md transition-colors duration-200',
+                    'relative flex items-center justify-center rounded-full border transition-colors duration-200 will-change-transform',
                     node.variant === 'device' &&
                       'size-14 border-brand/35 bg-brand text-white shadow-[0_10px_24px_-10px_rgba(34,159,216,0.55)]',
                     node.variant === 'gate' &&

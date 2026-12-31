@@ -65,6 +65,20 @@ export function FestiveLights() {
               fill="var(--ink-soft)"
               opacity="0.65"
             />
+            {/* Soft zero-filter dark-mode bloom halo (GPU alpha only) */}
+            <g className="hidden dark:inline" opacity="0.26">
+              <circle
+                cx={b.x}
+                cy={b.y + 3.2}
+                r="7.4"
+                fill="currentColor"
+                className="festive-bulb"
+                style={{
+                  animationDelay: b.delay,
+                  animationDuration: b.dur,
+                }}
+              />
+            </g>
             {/* Bulb body */}
             <ellipse
               cx={b.x}
@@ -72,7 +86,7 @@ export function FestiveLights() {
               rx="2.6"
               ry="3.6"
               fill="currentColor"
-              className="festive-bulb festive-bulb-glow"
+              className="festive-bulb"
               style={{
                 animationDelay: b.delay,
                 animationDuration: b.dur,

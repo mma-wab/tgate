@@ -105,7 +105,7 @@ export function Hero({
                     onFocus={() => setCtaHovered(true)}
                     onBlur={() => setCtaHovered(false)}
                     aria-label={`${t('home.featured.connect')} — ${topProxy.server}`}
-                    className="hero-sketch-cta group flex h-14 w-full items-center justify-center gap-2.5 bg-brand px-6 text-white transition-colors duration-150 hover:bg-brand-strong active:translate-y-px sm:h-15"
+                    className="hero-sketch-cta group flex h-14 w-full items-center justify-center gap-2.5 bg-brand px-6 text-white transition-[background-color,transform] duration-150 hover:bg-brand-strong active:scale-[0.985] sm:h-15"
                   >
                     <TelegramPlaneIcon className="size-5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     <span className="text-[16px] font-bold sm:text-[17px]">
@@ -118,7 +118,7 @@ export function Hero({
                   <button
                     type="button"
                     onClick={() => void handleCopy()}
-                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 text-[13.5px] font-medium text-ink-soft shadow-card transition-colors duration-150 hover:border-line-strong hover:bg-surface-2 hover:text-ink sm:h-10 sm:w-auto sm:justify-start"
+                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 text-[13.5px] font-medium text-ink-soft shadow-card transition-[background-color,border-color,color,transform] duration-150 hover:border-line-strong hover:bg-surface-2 hover:text-ink active:scale-[0.985] sm:h-10 sm:w-auto sm:justify-start"
                     title={t('home.featured.copyLink')}
                     aria-label={`${t('home.featured.copyLink')} — ${topProxy.server}`}
                   >

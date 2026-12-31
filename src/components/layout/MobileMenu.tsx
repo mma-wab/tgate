@@ -12,13 +12,20 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
   const reduceMotion = useReducedMotion();
   const panelRef = useRef<HTMLDivElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
+  const prevOverflowRef = useRef<string | null>(null);
+  const prevFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (!open) return undefined;
-    const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const previousOverflow = document.body.style.overflow;
+    prevFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    if (prevOverflowRef.current === null) {
+      prevOverflowRef.current = document.body.style.overflow;
+    }
     document.body.style.overflow = 'hidden';
-    const focusTimer = window.setTimeout(() => closeRef.current?.focus(), 30);
+    const focusTimer = window.setTimeout(() => {
+      closeRef.current?.focus({ preventScroll: true });
+    }, 40);
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -38,10 +45,10 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
       if (!first || !last) return;
       if (event.shiftKey && document.activeElement === first) {
         event.preventDefault();
-        last.focus();
+        last.focus({ preventScroll: true });
       } else if (!event.shiftKey && document.activeElement === last) {
         event.preventDefault();
-        first.focus();
+        first.focus({ preventScroll: true });
       }
     };
 
@@ -49,20 +56,37 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
     return () => {
       window.clearTimeout(focusTimer);
       document.removeEventListener('keydown', onKeyDown);
-      document.body.style.overflow = previousOverflow;
-      previouslyFocused?.focus();
     };
   }, [open, onClose]);
 
+  useEffect(() => {
+    return () => {
+      if (prevOverflowRef.current !== null) {
+        document.body.style.overflow = prevOverflowRef.current;
+        prevOverflowRef.current = null;
+      }
+    };
+  }, []);
+
+  const handleExitComplete = () => {
+    if (prevOverflowRef.current !== null) {
+      document.body.style.overflow = prevOverflowRef.current;
+      prevOverflowRef.current = null;
+    }
+    prevFocusRef.current?.focus({ preventScroll: true });
+    prevFocusRef.current = null;
+  };
+
   return createPortal(
-    <AnimatePresence>
+    <AnimatePresence onExitComplete={handleExitComplete}>
       {open ? (
         <motion.div
-          className="fixed inset-0 z-[70] flex flex-col bg-page md:hidden"
-          initial={reduceMotion ? false : { opacity: 0, y: -10 }}
+          key="mobile-menu-panel"
+          className="fixed inset-0 z-[70] flex flex-col bg-page will-change-transform md:hidden"
+          initial={reduceMotion ? false : { opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
-          transition={{ duration: reduceMotion ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
+          exit={reduceMotion ? { opacity: 0, pointerEvents: 'none' } : { opacity: 0, y: -8, pointerEvents: 'none' }}
+          transition={{ duration: reduceMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
           role="dialog"
           aria-modal="true"
           aria-label={t('nav.mobile')}
@@ -77,21 +101,21 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                 type="button"
                 onClick={onClose}
                 aria-label={t('nav.closeMenu')}
-                className="inline-flex size-10 items-center justify-center rounded-xl text-ink-soft transition-colors hover:bg-surface-2 hover:text-ink"
+                className="inline-flex size-10 items-center justify-center rounded-xl text-ink-soft transition-colors hover:bg-surface-2 hover:text-ink active:scale-95"
               >
                 <CloseIcon className="size-5" />
               </button>
             </div>
           </div>
 
-          <div className="flex-1 overflow-y-auto px-4 py-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:px-5">
+          <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] [touch-action:pan-y] sm:px-5">
             <nav aria-label={t('nav.mobile')} className="flex flex-col divide-y divide-line">
               {NAV_ENTRIES.map((entry) => (
                 <a
                   key={entry.href}
                   href={entry.href}
                   onClick={onClose}
-                  className="group flex items-center justify-between gap-3 py-4 text-[17px] font-semibold text-ink transition-colors hover:text-brand"
+                  className="group flex items-center justify-between gap-3 py-4 text-[17px] font-semibold text-ink transition-colors hover:text-brand active:text-brand"
                 >
                   <span>{t(entry.key)}</span>
                   <ArrowUpRightIcon className="size-4 text-muted transition-all duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />

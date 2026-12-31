@@ -21,7 +21,8 @@ export default function Home() {
       const timer = window.setTimeout(() => {
         const element = document.getElementById(id);
         if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          element.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
         }
       }, 50);
       return () => window.clearTimeout(timer);

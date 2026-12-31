@@ -87,19 +87,18 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             return (
               <motion.div
                 key={toast.id}
-                layout
-                initial={reduceMotion ? false : { opacity: 0, y: 12, scale: 0.98 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 14, scale: 0.96 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.98 }}
-                transition={{ duration: reduceMotion ? 0 : 0.2, ease: 'easeOut' }}
-                className="pointer-events-auto flex max-w-md items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 text-[13.5px] text-ink shadow-lift"
+                exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.96 }}
+                transition={{ duration: reduceMotion ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
+                className="pointer-events-auto flex w-full max-w-md items-center gap-2.5 rounded-xl border border-line bg-surface px-4 py-2.5 text-[13.5px] text-ink shadow-lift will-change-transform"
               >
                 <Icon className={`size-5 shrink-0 ${tones[toast.kind]}`} aria-hidden="true" />
                 <p className="min-w-0 flex-1 leading-6">{toast.message}</p>
                 <button
                   type="button"
                   onClick={() => dismiss(toast.id)}
-                  className="rounded-lg p-1 text-muted transition hover:text-ink"
+                  className="-me-1.5 inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-2 hover:text-ink active:scale-95"
                   aria-label={t('common.close')}
                 >
                   <CloseIcon className="size-4" />

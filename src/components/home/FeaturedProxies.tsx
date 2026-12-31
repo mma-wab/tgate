@@ -141,7 +141,7 @@ function ProxyRow({ proxy, index }: { proxy: FeaturedProxyRecord; index: number 
             onClick={handleConnect}
             aria-label={`${t('home.featured.connect')} — ${proxy.server}`}
             title={t('home.featured.connectHint')}
-            className="group inline-flex h-10 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-[1rem_0.82rem_1.05rem_0.88rem/0.88rem_1.05rem_0.82rem_1rem] border border-brand-strong bg-brand px-4 text-[13px] font-bold text-white shadow-[0_6px_16px_-8px_color-mix(in_srgb,var(--brand)_55%,transparent)] transition-all duration-150 hover:bg-brand-strong active:translate-y-px sm:h-9 sm:flex-none sm:px-4"
+            className="group inline-flex h-10 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-[1rem_0.82rem_1.05rem_0.88rem/0.88rem_1.05rem_0.82rem_1rem] border border-brand-strong bg-brand px-4 text-[13px] font-bold text-white shadow-[0_6px_16px_-8px_color-mix(in_srgb,var(--brand)_55%,transparent)] transition-[background-color,transform,box-shadow] duration-150 hover:bg-brand-strong active:scale-[0.98] sm:h-9 sm:flex-none sm:px-4"
           >
             <TelegramPlaneIcon className="size-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             <span>{t('home.featured.connect')}</span>
@@ -151,7 +151,7 @@ function ProxyRow({ proxy, index }: { proxy: FeaturedProxyRecord; index: number 
             onClick={() => void handleCopy()}
             title={t('home.featured.copyLink')}
             aria-label={`${t('home.featured.copyLink')} — ${proxy.server}`}
-            className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl text-muted transition-colors duration-150 hover:bg-surface-3 hover:text-ink sm:size-9"
+            className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl text-muted transition-[background-color,color,transform] duration-150 hover:bg-surface-3 hover:text-ink active:scale-95 sm:size-9"
           >
             {copied ? (
               <CheckIcon className="size-4 text-success" />
