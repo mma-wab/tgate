@@ -69,17 +69,19 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
           id="mobile-navigation"
           ref={panelRef}
         >
-          <div className="flex h-14 shrink-0 items-center justify-between border-b border-line px-4 pt-[env(safe-area-inset-top)] sm:h-16 sm:px-5">
-            <Logo onClick={onClose} />
-            <button
-              ref={closeRef}
-              type="button"
-              onClick={onClose}
-              aria-label={t('nav.closeMenu')}
-              className="inline-flex size-10 items-center justify-center rounded-xl text-ink-soft transition-colors hover:bg-surface-2 hover:text-ink"
-            >
-              <CloseIcon className="size-5" />
-            </button>
+          <div className="shrink-0 border-b border-line pt-[env(safe-area-inset-top)]">
+            <div className="flex h-14 items-center justify-between px-4 sm:h-16 sm:px-5">
+              <Logo onClick={onClose} />
+              <button
+                ref={closeRef}
+                type="button"
+                onClick={onClose}
+                aria-label={t('nav.closeMenu')}
+                className="inline-flex size-10 items-center justify-center rounded-xl text-ink-soft transition-colors hover:bg-surface-2 hover:text-ink"
+              >
+                <CloseIcon className="size-5" />
+              </button>
+            </div>
           </div>
 
           <div className="flex-1 overflow-y-auto px-4 py-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:px-5">
@@ -92,7 +94,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                   className="group flex items-center justify-between gap-3 py-4 text-[17px] font-semibold text-ink transition-colors hover:text-brand"
                 >
                   <span>{t(entry.key)}</span>
-                  <ArrowUpRightIcon className="size-4 text-muted transition-colors group-hover:text-brand" />
+                  <ArrowUpRightIcon className="size-4 text-muted transition-all duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
                 </a>
               ))}
             </nav>

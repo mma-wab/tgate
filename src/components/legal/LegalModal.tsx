@@ -1,4 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useI18n } from '../../i18n';
 import { legalContent } from '../../i18n/content';
 import { CloseIcon, ShieldIcon } from '../ui/SketchIcons';
@@ -13,19 +15,54 @@ export function LegalModal({
   onClose: () => void;
 }) {
   const { t, lang } = useI18n();
+  const reduceMotion = useReducedMotion();
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const closeRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
-    if (!kind) return;
+    if (!kind) return undefined;
+    const previouslyFocused =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const focusTimer = window.setTimeout(() => closeRef.current?.focus(), 30);
+
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+      if (e.key !== 'Tab' || !dialogRef.current) return;
+      const focusable = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((el) => el.offsetParent !== null);
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) return;
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previouslyFocused?.focus();
+    };
   }, [kind, onClose]);
 
-  if (!kind) return null;
-
-  const sections = legalContent[kind][lang];
+  const sections = kind ? legalContent[kind][lang] : [];
   const titleKey =
     kind === 'privacy'
       ? 'legal.privacy.title'
@@ -33,69 +70,89 @@ export function LegalModal({
         ? 'legal.terms.title'
         : 'legal.guidelines.title';
 
-  return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="legal-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
-    >
-      <div
-        className="fixed inset-0 bg-ink/40 backdrop-blur-sm transition-opacity"
-        onClick={onClose}
-        aria-hidden="true"
-      />
-      <div className="relative z-10 flex max-h-[88dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-lift">
-        <div className="flex items-center justify-between border-b border-line px-4 py-3.5 sm:px-6 sm:py-4">
-          <div className="flex items-center gap-2">
-            <ShieldIcon className="size-5 text-brand" />
-            <h2 id="legal-modal-title" className="text-base font-bold text-ink">
-              {t(titleKey)}
-            </h2>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label={t('common.close')}
-            className="inline-flex size-10 items-center justify-center rounded-xl text-muted transition-colors hover:bg-surface-2 hover:text-ink sm:size-9"
-          >
-            <CloseIcon className="size-4" />
-          </button>
-        </div>
+  if (typeof document === 'undefined') return null;
 
-        <div className="flex-1 space-y-6 overflow-y-auto px-4 py-5 sm:px-6 sm:py-6">
-          {sections.map((section, index) => (
-            <div key={index} className="space-y-2">
-              <h3 className="text-sm font-semibold text-ink">{section.heading}</h3>
-              {section.paragraphs?.map((p, i) => (
-                <p key={i} className="text-[13.5px] leading-relaxed text-muted">
-                  {p}
-                </p>
-              ))}
-              {section.bullets && (
-                <ul className="mt-2 space-y-1.5">
-                  {section.bullets.map((b, bi) => (
-                    <li key={bi} className="flex items-start gap-2.5 text-[13.5px] leading-relaxed text-muted">
-                      <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-brand" />
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
+  return createPortal(
+    <AnimatePresence>
+      {kind ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="legal-modal-title"
+          className="fixed inset-0 z-[75] flex items-center justify-center p-3 sm:p-6"
+        >
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.18 }}
+            className="fixed inset-0 bg-ink/40 backdrop-blur-sm"
+            onClick={onClose}
+            aria-hidden="true"
+          />
+          <motion.div
+            ref={dialogRef}
+            initial={reduceMotion ? false : { opacity: 0, y: 14, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.98 }}
+            transition={{ duration: reduceMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 flex max-h-[88dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-lift"
+          >
+            <div className="flex shrink-0 items-center justify-between border-b border-line px-4 py-3.5 sm:px-6 sm:py-4">
+              <div className="flex items-center gap-2">
+                <ShieldIcon className="size-5 text-brand" />
+                <h2 id="legal-modal-title" className="text-base font-bold text-ink">
+                  {t(titleKey)}
+                </h2>
+              </div>
+              <button
+                ref={closeRef}
+                type="button"
+                onClick={onClose}
+                aria-label={t('common.close')}
+                className="inline-flex size-10 items-center justify-center rounded-xl text-muted transition-colors hover:bg-surface-2 hover:text-ink sm:size-9"
+              >
+                <CloseIcon className="size-4" />
+              </button>
             </div>
-          ))}
-        </div>
 
-        <div className="flex justify-end border-t border-line px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-6 sm:py-3.5">
-          <button
-            type="button"
-            onClick={onClose}
-            className="h-10 rounded-xl border border-line bg-surface px-4 text-[13px] font-semibold text-ink transition-colors hover:bg-surface-2 sm:h-9"
-          >
-            {t('common.close')}
-          </button>
+            <div className="flex-1 space-y-6 overflow-y-auto overscroll-contain px-4 py-5 sm:px-6 sm:py-6">
+              {sections.map((section, index) => (
+                <div key={index} className="space-y-2">
+                  <h3 className="text-sm font-semibold text-ink">{section.heading}</h3>
+                  {section.paragraphs?.map((p, i) => (
+                    <p key={i} className="text-[13.5px] leading-relaxed text-muted">
+                      {p}
+                    </p>
+                  ))}
+                  {section.bullets && (
+                    <ul className="mt-2 space-y-1.5">
+                      {section.bullets.map((b, bi) => (
+                        <li key={bi} className="flex items-start gap-2.5 text-[13.5px] leading-relaxed text-muted">
+                          <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-brand" />
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            <div className="flex shrink-0 justify-end border-t border-line px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-6 sm:py-3.5">
+              <button
+                type="button"
+                onClick={onClose}
+                className="h-10 rounded-xl border border-line bg-surface px-4 text-[13px] font-semibold text-ink transition-colors hover:bg-surface-2 sm:h-9"
+              >
+                {t('common.close')}
+              </button>
+            </div>
+          </motion.div>
         </div>
-      </div>
-    </div>
+      ) : null}
+    </AnimatePresence>,
+    document.body,
   );
 }
+

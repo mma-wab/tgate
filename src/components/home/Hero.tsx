@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../../i18n';
 import type { DirectoryStats } from '../../types/proxy';
 import type { FeaturedProxyRecord } from '../../types/top-proxy';
@@ -14,8 +14,8 @@ import { CtaSnowCap, HollySprig } from '../christmas/HolidayAccents';
 import { HeroGlassStack } from './HeroGlassStack';
 
 /**
- * Hero: calm hierarchy, unboxed live status, one unmistakable action,
- * and a single tidy metadata row beneath it.
+ * Hero: calm editorial hierarchy, one unmistakable connect action, a
+ * start-aligned copy link button, and the minimal 3-node connection flow.
  */
 export function Hero({
   stats,
@@ -32,6 +32,13 @@ export function Hero({
   const [copiedFastest, setCopiedFastest] = useState(false);
   const [handoffFailed, setHandoffFailed] = useState(false);
   const [ctaHovered, setCtaHovered] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const link = topProxy ? buildFeaturedTelegramLink(topProxy) : '';
   const tgLink = topProxy ? buildFeaturedTelegramTgLink(topProxy) : '';
@@ -50,7 +57,11 @@ export function Hero({
     const ok = await copy(link, t('home.featured.copyLinkDone'));
     if (ok) {
       setCopiedFastest(true);
-      window.setTimeout(() => setCopiedFastest(false), 2000);
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopiedFastest(false);
+        copyTimerRef.current = null;
+      }, 2000);
     }
   };
 
@@ -65,7 +76,7 @@ export function Hero({
   const latency = stats.averageLatencyMs;
 
   return (
-    <section id="top" className="festive-hero-glow relative scroll-mt-20">
+    <section id="top" className="festive-hero-glow relative scroll-mt-24">
       <Container className="grid gap-10 pt-10 pb-12 sm:gap-12 sm:pt-14 sm:pb-16 lg:grid-cols-[minmax(0,1fr)_350px] lg:items-center lg:gap-14 lg:py-20">
         <motion.div {...motionProps} className="flex min-w-0 flex-col items-start">
           <h1 className="max-w-xl text-[clamp(1.85rem,6.6vw,3rem)] leading-[1.18] font-extrabold tracking-tight text-ink">

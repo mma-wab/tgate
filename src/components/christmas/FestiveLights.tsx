@@ -26,10 +26,10 @@ export function FestiveLights() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 top-full h-[22px] overflow-hidden select-none"
+      className="pointer-events-none absolute inset-x-0 top-full h-[28px] overflow-hidden select-none"
     >
       <svg
-        viewBox="0 0 1440 24"
+        viewBox="0 0 1440 28"
         preserveAspectRatio="xMidYMin slice"
         fill="none"
         className="h-full w-full"

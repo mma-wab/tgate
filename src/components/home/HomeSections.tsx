@@ -12,7 +12,7 @@ export function HowPreview() {
   ];
 
   return (
-    <Section id="how-it-works" className="scroll-mt-20 py-10 sm:py-14">
+    <Section id="how-it-works" className="scroll-mt-24 py-10 sm:py-14">
       <Container>
         <SectionHeading eyebrow={t('home.how.eyebrow')} title={t('home.how.title')} />
 
@@ -45,7 +45,7 @@ export function FaqPreview() {
   }));
 
   return (
-    <Section id="faq" className="scroll-mt-20 border-t border-line/70 py-10 sm:py-14">
+    <Section id="faq" className="scroll-mt-24 border-t border-line/70 py-10 sm:py-14">
       <Container className="max-w-3xl">
         <SectionHeading eyebrow={t('home.faq.eyebrow')} title={t('home.faq.title')} />
         <Accordion items={items} defaultOpenFirst className="mt-6 sm:mt-7" />

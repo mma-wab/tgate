@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useI18n, type TranslationKey } from '../../i18n';
 import { useCopy } from '../../hooks/useCopy';
@@ -47,6 +47,13 @@ function ProxyRow({ proxy, index }: { proxy: FeaturedProxyRecord; index: number 
   const { push } = useToast();
   const reduceMotion = useReducedMotion();
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const link = buildFeaturedTelegramLink(proxy);
   const tgLink = buildFeaturedTelegramTgLink(proxy);
@@ -64,13 +71,16 @@ function ProxyRow({ proxy, index }: { proxy: FeaturedProxyRecord; index: number 
     const ok = await copy(link, t('home.featured.copyLinkDone'));
     if (ok) {
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopied(false);
+        copyTimerRef.current = null;
+      }, 1800);
     }
   };
 
   return (
     <motion.li
-      layout
       initial={reduceMotion ? false : { opacity: 0, y: 4 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{
@@ -219,7 +229,7 @@ export function FeaturedProxies() {
   };
 
   return (
-    <Section id="proxies" className="scroll-mt-20 pt-10 pb-10 sm:pt-12 sm:pb-12">
+    <Section id="proxies" className="scroll-mt-24 pt-10 pb-10 sm:pt-12 sm:pb-12">
       <Container>
         {/* Clean section heading + unboxed freshness metadata */}
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -255,14 +265,14 @@ export function FeaturedProxies() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t('directory.searchPlaceholder')}
                 aria-label={t('directory.searchLabel')}
-                className="h-10 w-full rounded-xl border border-line bg-surface ps-9 pe-9 text-[13px] text-ink placeholder:text-muted transition-colors focus:border-brand focus:outline-none"
+                className="h-10 w-full rounded-xl border border-line bg-surface ps-9 pe-10 text-[13px] text-ink placeholder:text-muted transition-colors focus:border-brand focus:outline-none [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
               />
               {query ? (
                 <button
                   type="button"
                   onClick={() => setQuery('')}
                   aria-label={t('common.close')}
-                  className="absolute end-1.5 top-1/2 inline-flex size-7 -translate-y-1/2 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-2 hover:text-ink"
+                  className="absolute end-1 top-1/2 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-2 hover:text-ink"
                 >
                   <CloseIcon className="size-4" />
                 </button>
@@ -286,7 +296,7 @@ export function FeaturedProxies() {
                       : 'text-muted hover:text-ink',
                   )}
                 >
-                  {t('directory.allStatuses')} ({proxies.length})
+                  {t('directory.allStatuses')} ({formatNumber(proxies.length, lang)})
                 </button>
                 <button
                   type="button"
@@ -302,7 +312,7 @@ export function FeaturedProxies() {
                   <span dir="ltr" className="inline-block">
                     &lt; 200 ms
                   </span>{' '}
-                  ({fastCount})
+                  ({formatNumber(fastCount, lang)})
                 </button>
               </div>
 

@@ -36,10 +36,9 @@ export function HeroGlassStack({
 
   const isHighlighted = flowHovered || ctaHovered;
   const effectiveLatency = topProxy?.latencyMs ?? latencyMs;
-  const baseDuration = effectiveLatency
-    ? Math.max(1.8, Math.min(3.2, effectiveLatency / 95))
+  const pulseDuration = effectiveLatency
+    ? Math.max(2.0, Math.min(3.2, effectiveLatency / 90))
     : 2.5;
-  const pulseDuration = ctaHovered ? baseDuration * 0.65 : baseDuration;
 
   const nodes = [
     {
@@ -95,7 +94,7 @@ export function HeroGlassStack({
           {!reduceMotion ? (
             <>
               <motion.div
-                className="pointer-events-none absolute inset-0"
+                className="pointer-events-none absolute inset-0 will-change-transform"
                 initial={{ y: '0%', opacity: 0 }}
                 animate={{
                   y: ['0%', '100%'],
@@ -108,11 +107,18 @@ export function HeroGlassStack({
                   times: [0, 0.14, 0.86, 1],
                 }}
               >
-                <span className="absolute left-1/2 top-0 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand shadow-[0_0_10px_2px_color-mix(in_srgb,var(--brand)_65%,transparent)]" />
+                <span
+                  className={cn(
+                    'absolute left-1/2 top-0 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand transition-shadow duration-300',
+                    ctaHovered
+                      ? 'shadow-[0_0_14px_3px_color-mix(in_srgb,var(--brand)_85%,transparent)]'
+                      : 'shadow-[0_0_10px_2px_color-mix(in_srgb,var(--brand)_65%,transparent)]',
+                  )}
+                />
               </motion.div>
 
               <motion.div
-                className="pointer-events-none absolute inset-0"
+                className="pointer-events-none absolute inset-0 will-change-transform"
                 initial={{ y: '0%', opacity: 0 }}
                 animate={{
                   y: ['0%', '-100%'],
@@ -126,7 +132,14 @@ export function HeroGlassStack({
                   times: [0, 0.14, 0.86, 1],
                 }}
               >
-                <span className="absolute bottom-0 left-1/2 size-1.5 -translate-x-1/2 translate-y-1/2 rounded-full bg-success shadow-[0_0_8px_1.5px_color-mix(in_srgb,var(--success)_60%,transparent)]" />
+                <span
+                  className={cn(
+                    'absolute bottom-0 left-1/2 size-1.5 -translate-x-1/2 translate-y-1/2 rounded-full bg-success transition-shadow duration-300',
+                    ctaHovered
+                      ? 'shadow-[0_0_12px_2.5px_color-mix(in_srgb,var(--success)_80%,transparent)]'
+                      : 'shadow-[0_0_8px_1.5px_color-mix(in_srgb,var(--success)_60%,transparent)]',
+                  )}
+                />
               </motion.div>
             </>
           ) : null}
@@ -179,7 +192,7 @@ export function HeroGlassStack({
                         : { duration: 30, repeat: Infinity, ease: 'linear' }
                     }
                     className={cn(
-                      'pointer-events-none absolute inset-0 size-full text-brand/55 transition-opacity duration-300',
+                      'pointer-events-none absolute inset-0 size-full will-change-transform text-brand/55 transition-opacity duration-300',
                       isActive || ctaHovered ? 'opacity-95' : 'opacity-50',
                     )}
                   >

@@ -131,75 +131,17 @@ export function WinterStarDivider({ className }: { className?: string }) {
       <span className="h-px flex-1 bg-line/80" />
       <svg viewBox="0 0 28 28" fill="none" className="size-4 shrink-0 text-[var(--festive-gold)]">
         <path
-          d="M14 2c.6 6.4 3.6 9.4 10 10-6.4.6-9.4 3.6-10 10-.6-6.4-3.6-9.4-10-10 6.4-.6 9.4-3.6 10-10Z"
+          d="M14 4c.6 6.4 3.6 9.4 10 10-6.4.6-9.4 3.6-10 10-.6-6.4-3.6-9.4-10-10 6.4-.6 9.4-3.6 10-10Z"
           fill="currentColor"
           fillOpacity="0.2"
           stroke="currentColor"
           strokeWidth="1.4"
           strokeLinejoin="round"
         />
-        <circle cx="14" cy="12" r="1.2" fill="currentColor" />
+        <circle cx="14" cy="14" r="1.2" fill="currentColor" />
       </svg>
       <span className="h-px flex-1 bg-line/80" />
     </div>
   );
 }
 
-/**
- * Quiet hand-drawn evergreen pine tree sketch to frame the Hero 3D stack gently.
- */
-export function SketchTreeAccent({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 84 116"
-      fill="none"
-      className={cn('pointer-events-none select-none', className)}
-      aria-hidden="true"
-      focusable="false"
-    >
-      {/* Top star */}
-      <path
-        d="M42 6c.4 3.6 2.2 5.4 5.8 5.8-3.6.4-5.4 2.2-5.8 5.8-.4-3.6-2.2-5.4-5.8-5.8 3.6-.4 5.4-2.2 5.8-5.8Z"
-        fill="var(--festive-gold)"
-        fillOpacity="0.85"
-      />
-      {/* Pine tiers */}
-      <path
-        d="M42 20L24 44c5 2.5 11.5 3.6 18 3.6S55 46.5 60 44L42 20Z"
-        fill="var(--festive-pine-soft)"
-        stroke="var(--festive-pine)"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M42 38L18 68c6.8 3.2 15.2 4.6 24 4.6S59.2 71.2 66 68L42 38Z"
-        fill="var(--festive-pine-soft)"
-        stroke="var(--festive-pine)"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M42 58L12 94c8.5 3.6 19 5.2 30 5.2S63.5 97.6 72 94L42 58Z"
-        fill="var(--festive-pine-soft)"
-        stroke="var(--festive-pine)"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-      {/* Trunk */}
-      <path
-        d="M37 99.5V110h10v-10.5"
-        stroke="var(--line-strong)"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      {/* Tiny tasteful ornaments */}
-      <circle cx="38" cy="39" r="2.1" fill="var(--festive-crimson)" opacity="0.85" />
-      <circle cx="48" cy="59" r="2.3" fill="var(--festive-gold)" opacity="0.9" />
-      <circle cx="32" cy="63" r="2" fill="var(--brand)" opacity="0.8" />
-      <circle cx="41" cy="82" r="2.4" fill="var(--festive-crimson)" opacity="0.85" />
-      <circle cx="56" cy="86" r="2" fill="var(--festive-gold)" opacity="0.85" />
-      <circle cx="27" cy="87" r="1.9" fill="var(--brand)" opacity="0.75" />
-    </svg>
-  );
-}

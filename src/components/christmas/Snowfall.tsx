@@ -74,7 +74,10 @@ export function Snowfall() {
   const { theme } = useTheme();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const themeRef = useRef(theme);
-  themeRef.current = theme;
+
+  useEffect(() => {
+    themeRef.current = theme;
+  }, [theme]);
 
   useEffect(() => {
     if (!snowEnabled) return undefined;
@@ -84,27 +87,45 @@ export function Snowfall() {
     if (!ctx) return undefined;
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (motionQuery.matches) return undefined;
+    let reducedMotion = motionQuery.matches;
 
     let width = window.innerWidth;
     let height = window.innerHeight;
+    let lastWidth = width;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let flakes: Flake[] = [];
     let rafId = 0;
     let lastTime = performance.now();
-    let paused = document.hidden;
+    let paused = document.hidden || reducedMotion;
 
     const flakeCount = () => (width < 640 ? 22 : width < 1024 ? 32 : 42);
 
     const resize = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
+      const nextWidth = window.innerWidth;
+      const nextHeight = window.innerHeight;
+      const widthChanged = Math.abs(nextWidth - lastWidth) > 2;
+
+      if (widthChanged && lastWidth > 0 && flakes.length > 0) {
+        const scaleX = nextWidth / lastWidth;
+        for (let i = 0; i < flakes.length; i++) {
+          flakes[i]!.x *= scaleX;
+        }
+      }
+
+      width = nextWidth;
+      height = nextHeight;
+      lastWidth = nextWidth;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (reducedMotion) {
+        ctx.clearRect(0, 0, width, height);
+        return;
+      }
 
       const target = flakeCount();
       if (flakes.length < target) {
@@ -116,10 +137,24 @@ export function Snowfall() {
       }
     };
 
-    const onVisibility = () => {
-      paused = document.hidden;
-      if (!paused) {
+    const syncPausedState = () => {
+      paused = document.hidden || reducedMotion;
+      if (reducedMotion) {
+        ctx.clearRect(0, 0, width, height);
+      } else if (!paused) {
         lastTime = performance.now();
+      }
+    };
+
+    const onVisibility = () => {
+      syncPausedState();
+    };
+
+    const onMotionChange = (event: MediaQueryListEvent) => {
+      reducedMotion = event.matches;
+      syncPausedState();
+      if (!reducedMotion) {
+        resize();
       }
     };
 
@@ -167,12 +202,14 @@ export function Snowfall() {
     resize();
     window.addEventListener('resize', resize, { passive: true });
     document.addEventListener('visibilitychange', onVisibility);
+    motionQuery.addEventListener('change', onMotionChange);
     rafId = window.requestAnimationFrame(draw);
 
     return () => {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
       document.removeEventListener('visibilitychange', onVisibility);
+      motionQuery.removeEventListener('change', onMotionChange);
     };
   }, [snowEnabled]);
 
